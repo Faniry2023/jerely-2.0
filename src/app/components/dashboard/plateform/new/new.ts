@@ -24,6 +24,7 @@ import { UpdatePlateformeInfo } from '../../../../helpers/update-plateforme-info
 export class New implements OnInit {
 
   new_pl = model.required<boolean>();
+  isUpdate = model.required<boolean>();
   //updateinfo = input<UpdatePlateformeInfo>();
   updateinfo = signal<UpdatePlateformeInfo | null>(null);
 
@@ -41,7 +42,7 @@ export class New implements OnInit {
   addPhoto_user = signal<boolean>(false);
   addPhoto_product = signal<number>(2);
   title = signal<string[]>(["identité du plateforme", "Configuration du plateforme", "Configuration utilisateur", "Produit de votre plateforme"]);
-  isUpdate = signal(false);
+
   plateformeStore = inject(PlateformeStore);
   private dialog = inject(MatDialog);
   private dialogRef?: MatDialogRef<LoadingPop>;
@@ -54,15 +55,19 @@ export class New implements OnInit {
 
   async ngOnInit() {
     this.updateinfo.set(this.plateformeStore.updatePlateformeInfo());
-    if (this.updateinfo() != null) {
-      this.isUpdate.set(true);
-      this.id_pla.set(this.updateinfo()?.all_data_pl_helper.plateforme!);
-      this.conf_plat.set(this.updateinfo()?.all_data_pl_helper.plateformeConfiguration!);
-      this.config_user.set(this.updateinfo()?.all_data_pl_helper.utilisateurConfiguration!);
-      this.config_prod.set(this.updateinfo()?.all_data_pl_helper.productConfiguration!);
-      this.fill_form_group_to_update(this.updateinfo()?.all_data_pl_helper!);
-      this.update(this.updateinfo()?.number_step!);
+    if (this.isUpdate()) {
+      if (this.updateinfo() != null) {
+        this.id_pla.set(this.updateinfo()?.all_data_pl_helper.plateforme!);
+        this.conf_plat.set(this.updateinfo()?.all_data_pl_helper.plateformeConfiguration!);
+        this.config_user.set(this.updateinfo()?.all_data_pl_helper.utilisateurConfiguration!);
+        this.config_prod.set(this.updateinfo()?.all_data_pl_helper.productConfiguration!);
+        this.fill_form_group_to_update(this.updateinfo()?.all_data_pl_helper!);
+        this.update(this.updateinfo()?.number_step!);
+      }
+    } else {
+      this.reset_all();
     }
+
   }
   //identity plateform - STEP 1
   id_plFormGroup = this.fb.group({
@@ -95,13 +100,23 @@ export class New implements OnInit {
     md_pay: ['', [Validators.required]],
     add_number_prod: [true, [Validators.required]]
   })
-
+  reset_all() {
+    this.id_plFormGroup.reset();
+    this.id_confFormGroup.reset();
+    this.conf_userFormGroup.reset();
+    this.conf_prodFormGroup.reset();
+    this.imgFileLogo.set(null);
+    this.imgPreviewLogo.set(null);
+    this.imgFileIco.set(null);
+    this.imgPreviewIco.set(null);
+  }
   canSubmit(): boolean {
     switch (this.step()) {
       case 1:
         return this.id_plFormGroup.valid;
       case 2:
-        return this.id_confFormGroup.valid && !!this.imgFileLogo() && !!this.imgFileIco();
+        console.log('isupdate : ' + this.isUpdate());
+        return this.test_photo();
       case 3:
         return this.conf_userFormGroup.valid;
       case 4:
@@ -109,6 +124,12 @@ export class New implements OnInit {
       default:
         return true;
     }
+  }
+  test_photo(): boolean {
+    if (!this.isUpdate()) {
+      return this.id_confFormGroup.valid && !!this.imgFileLogo() && !!this.imgFileIco();
+    }
+    return true;
   }
   private readonly validator_for_product = [Validators.required, Validators.max(5), Validators.min(2)];
   test_photo_product(): boolean {
@@ -164,12 +185,17 @@ export class New implements OnInit {
     this.champsProd.set(allData.productConfiguration.description);
     this.addPhoto_product.set(allData.productConfiguration.nombre_photo == 0 ? 2 : (allData.productConfiguration.nombre_photo == 1 ? 1 : 0));
   }
+  go_back() {
+    this.isUpdate.set(false);
+    console.log('go back update : ' + this.isUpdate());
+    this.new_pl.set(false);
+  }
 
   async add() {
     console.log(this.canSubmit());
 
     //Verification de validation
-    if(!this.canSubmit()){
+    if (!this.canSubmit()) {
       alert('Tout les champs sont obligatoire');
       return;
     };
@@ -255,9 +281,9 @@ export class New implements OnInit {
       }
 
       this.loading();
-      await this.plateformeStore.Add(all_data, this.imgFileLogo()!, this.imgFileIco()!);
+      await this.plateformeStore.Add(all_data, this.imgFileLogo()!, this.imgFileIco()!,this.isUpdate());
 
-      if (!this.plateformeStore.isLoading()){
+      if (!this.plateformeStore.isLoading()) {
         this.dialogRef?.close();
       }
       if (this.plateformeStore.isError()) {
@@ -267,7 +293,7 @@ export class New implements OnInit {
         this.id_confFormGroup.reset();
         this.conf_userFormGroup.reset();
         this.conf_prodFormGroup.reset();
-        this.step_list.set([0,1]);
+        this.step_list.set([0, 1]);
         this.step.set(1);
         this.conf_plat.set(null);
         this.id_pla.set(null);
@@ -276,7 +302,7 @@ export class New implements OnInit {
         this.new_pl.set(false);
         // alert('Enregistrement avec succes!');
       }
-      
+
 
 
 

@@ -1,5 +1,5 @@
 @if(new_pl()){
-<app-new [(new_pl)]="new_pl"></app-new>
+<app-new [(new_pl)]="new_pl" [(isUpdate)]="isUpdate"></app-new>
 }
 @else {
 <div class="plateforme">
@@ -69,45 +69,45 @@
             <div class="list-item">
                <div class="item">
                   <h4>Type de plateforme:</h4>
-                  <p>{{all_data_selected()?.plateforme!.pl_type}}</p>
+                  <p>{{plateformeStore.allDataPlateforme()?.plateforme!.pl_type}}</p>
                </div>
                <hr>
                <div class="item">
                   <h4>Nom du plateforme:</h4>
-                  <p>{{all_data_selected()?.plateforme!.name}}</p>
+                  <p>{{plateformeStore.allDataPlateforme()?.plateforme!.name}}</p>
                </div>
                <hr>
                <div class="item">
                   <h4>Slogan:</h4>
-                  <p>{{all_data_selected()?.plateforme!.slug}}</p>
+                  <p>{{plateformeStore.allDataPlateforme()?.plateforme!.slug}}</p>
                </div>
                <hr>
                <div class="item">
                   <h4>Description:</h4>
-                  <p>{{all_data_selected()?.plateforme!.description}}.</p>
+                  <p>{{plateformeStore.allDataPlateforme()?.plateforme!.description}}.</p>
                </div>
                <hr>
                <div class="item">
                   <h4>Nom de la compagny:</h4>
-                  <p>{{all_data_selected()?.plateforme!.compagny_name}}</p>
+                  <p>{{plateformeStore.allDataPlateforme()?.plateforme!.compagny_name}}</p>
                </div>
                <hr>
                <div class="item">
                   <h4>Email entreprise:</h4>
-                  <p>{{all_data_selected()?.plateforme!.email}}</p>
+                  <p>{{plateformeStore.allDataPlateforme()?.plateforme!.email}}</p>
                </div>
                <hr>
                <div class="item">
                   <h4>Date de creation:</h4>
-                  <p>{{ all_data_selected()?.plateforme!.created_at| date: "d MMMM y 'à' HH'h'mm" }}</p>
+                  <p>{{ plateformeStore.allDataPlateforme()?.plateforme!.created_at| date: "d MMMM y 'à' HH'h'mm" }}</p>
                </div>
                <hr>
                <div class="item">
                   <h4>Dernier modification:</h4>
-                  <p>{{ all_data_selected()?.plateforme!.update_at| date: "d MMMM y 'à' HH'h'mm" }}</p>
+                  <p>{{ plateformeStore.allDataPlateforme()?.plateforme!.update_at| date: "d MMMM y 'à' HH'h'mm" }}</p>
                </div>
                <hr>
-               <button>Modifier</button>
+               <button (click)="update(1)">Modifier</button>
                <button class="status">Status active</button>
             </div>
          </div>
@@ -118,44 +118,44 @@
             <hr>
             <div class="list-item">
                <div class="item">
-                  <h4>Logo de l'entreprise:</h4><img [src]="all_data_selected()?.plateformeConfiguration!.logo" alt="logo du site">
+                  <h4>Logo de l'entreprise:</h4><img [src]="plateformeStore.allDataPlateforme()?.plateformeConfiguration!.logo" alt="logo du site">
                </div>
                <hr>
                <div class="item">
-                  <h4>Icône de l'entreprise:</h4><img [src]="all_data_selected()?.plateformeConfiguration!.favicon" alt="icon du site">
+                  <h4>Icône de l'entreprise:</h4><img [src]="plateformeStore.allDataPlateforme()?.plateformeConfiguration!.favicon" alt="icon du site">
                </div>
                <hr>
                <div class="item">
                   <h4>Couleur primaire:</h4>
-                  <p class="color" [style.background-color]="all_data_selected()?.plateformeConfiguration!.primary_color"></p>
+                  <p class="color" [style.background-color]="plateformeStore.allDataPlateforme()?.plateformeConfiguration!.primary_color"></p>
                </div>
                <hr>
                <div class="item">
                   <h4>Couleur secondaire:</h4>
-                  <p class="color" [style.background-color]="all_data_selected()?.plateformeConfiguration!.secondary_color"></p>
+                  <p class="color" [style.background-color]="plateformeStore.allDataPlateforme()?.plateformeConfiguration!.secondary_color"></p>
                </div>
                <hr>
                <div class="item">
                   <h4>Fond principal:</h4>
-                  <p class="color" [style.background-color]="all_data_selected()?.plateformeConfiguration!.background"></p>
+                  <p class="color" [style.background-color]="plateformeStore.allDataPlateforme()?.plateformeConfiguration!.background"></p>
                </div>
                <hr>
                <div class="item">
                   <h4>Thème:</h4>
-                  <p>{{all_data_selected()?.plateformeConfiguration!.theme}}</p>
+                  <p>{{plateformeStore.allDataPlateforme()?.plateformeConfiguration!.theme}}</p>
                </div>
                <hr>
                <div class="item">
                   <h4>Devise:</h4>
-                  <p>{{all_data_selected()?.plateformeConfiguration!.currency}}</p>
+                  <p>{{plateformeStore.allDataPlateforme()?.plateformeConfiguration!.currency}}</p>
                </div>
                <hr>
                <div class="item">
                   <h4>Zone:</h4>
-                  <p>{{all_data_selected()?.plateformeConfiguration!.timezone}}</p>
+                  <p>{{plateformeStore.allDataPlateforme()?.plateformeConfiguration!.timezone}}</p>
                </div>
                <hr>
-               <button>Modifier</button>
+               <button (click)="update(2)">Modifier</button>
             </div>
          </div>
          }
@@ -167,7 +167,7 @@
                <div class="item">
                   <h4>Formulaire d'inscription:</h4>
                   <div class="form">
-                     @for (champ of all_data_selected()?.utilisateurConfiguration!.description; track $index) {
+                     @for (champ of plateformeStore.allDataPlateforme()?.utilisateurConfiguration!.description; track $index) {
                         @if($index != 0){
                            <hr>
                         }
@@ -182,15 +182,15 @@
                <hr>
                <div class="item">
                   <h4>Est un photo:</h4>
-                  <p>{{all_data_selected()?.utilisateurConfiguration!.is_photo}}</p>
+                  <p>{{plateformeStore.allDataPlateforme()?.utilisateurConfiguration!.is_photo}}</p>
                </div>
                <hr>
                <div class="item">
                   <h4>Type de l'utilisateur:</h4>
-                  <p>{{all_data_selected()?.utilisateurConfiguration!.type_user}}</p>
+                  <p>{{plateformeStore.allDataPlateforme()?.utilisateurConfiguration!.type_user}}</p>
                </div>
                <hr>
-               <button>Modifier</button>
+               <button (click)="update(3)">Modifier</button>
             </div>
          </div>
          }
@@ -202,7 +202,7 @@
                <div class="item">
                   <h4>Formulaire du produit:</h4>
                   <div class="form">
-                     @for (champ of all_data_selected()?.productConfiguration!.description; track $index) {
+                     @for (champ of plateformeStore.allDataPlateforme()?.productConfiguration!.description; track $index) {
                         @if($index != 0){
                            <hr>
                         }
@@ -216,20 +216,20 @@
                <hr>
                <div class="item">
                   <h4>Est un photo:</h4>
-                  <p>{{all_data_selected()?.productConfiguration!.is_photo}}</p>
+                  <p>{{plateformeStore.allDataPlateforme()?.productConfiguration!.is_photo}}</p>
                </div>
                <hr>
                <div class="item">
                   <h4>Nombre d'image possible:</h4>
-                  <p>{{all_data_selected()?.productConfiguration!.nombre_photo}}</p>
+                  <p>{{plateformeStore.allDataPlateforme()?.productConfiguration!.nombre_photo}}</p>
                </div>
                <hr>
                <div class="item">
                   <h4>Mode de paiement:</h4>
-                  <p>{{all_data_selected()?.productConfiguration!.mode_paiemnt}}</p>
+                  <p>{{plateformeStore.allDataPlateforme()?.productConfiguration!.mode_paiemnt}}</p>
                </div>
                <hr>
-               <button>Modifier</button>
+               <button (click)="update(4)">Modifier</button>
             </div>
          </div>
          }

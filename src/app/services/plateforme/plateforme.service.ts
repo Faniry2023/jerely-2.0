@@ -8,18 +8,23 @@ import { PlateformModel } from '../../models/plateform-model';
   providedIn: 'root',
 })
 export class PlateformeService {
-  private baseUrl = "https://jerely.runasp.net/";
-  // private baseUrl = "https://localhost:7207/";
+  // private baseUrl = "https://jerely.runasp.net/";
+  private baseUrl = "https://localhost:7207/";
   private httpClient = inject(HttpClient);
 
-  add(model: AllDataPlHelper, imgLogo: File, imgIco: File): Observable<AllDataPlHelper>{
+  add(model: AllDataPlHelper, imgLogo: File, imgIco: File, isupdate: boolean): Observable<AllDataPlHelper>{
     const form = new FormData();
     form.append("all_data_pl", JSON.stringify(model));
     form.append("logo", imgLogo);
     form.append("ico", imgIco);
     console.log(form);
-    return this.httpClient.post<AllDataPlHelper>(this.baseUrl + 'api/pl/new', form, {withCredentials:true})
-    .pipe(catchError(this.handleError));
+    if(isupdate){
+      return this.httpClient.put<AllDataPlHelper>(this.baseUrl + 'api/pl/update', form, {withCredentials:true})
+      .pipe(catchError(this.handleError));
+    }else{
+      return this.httpClient.post<AllDataPlHelper>(this.baseUrl + 'api/pl/new', form, {withCredentials:true})
+      .pipe(catchError(this.handleError));
+    }
   }
   getAllPl():Observable<PlateformModel[]>{
     return this.httpClient.get<PlateformModel[]>(this.baseUrl + 'api/pl/all', {withCredentials:true})
