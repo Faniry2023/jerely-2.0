@@ -21,7 +21,7 @@ export class Plateform implements OnInit {
   loading_list_pl = signal<boolean>(false);
   loading_charge_data = signal<boolean>(false);
 
-  new_pl = signal(true);
+  new_pl = signal(false);
   isUpdate = signal(false);
   plateformeStore = inject(PlateformeStore);
   menus = [
@@ -40,6 +40,9 @@ export class Plateform implements OnInit {
   async ngOnInit() {
     this.loading_list_pl.set(true);
     await this.plateformeStore.ListPl();
+    if(this.plateformeStore.listPlateforme().length == 0){
+      this.new_pl.set(true);
+    }
     this.loading_list_pl.set(false);
   }
   // choice(id: string) {
