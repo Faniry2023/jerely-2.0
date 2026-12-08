@@ -30,9 +30,12 @@ export class Register implements AfterViewInit{
   router = inject(Router);
   @ViewChild('googleBtn') googleBtn!: ElementRef;
   private zone = inject(NgZone);
-
+  voirMdp = signal(false);
+  voirConfirm = signal(false);
   form = this.fb.group({
-    email:['',[Validators.required,Validators.email]]
+    email:['',[Validators.required,Validators.email]],
+    mdp: ['', [Validators.required, Validators.minLength(8)]],
+    confirmMdp: ['', Validators.required],
   })
 
   async submit(){
@@ -43,7 +46,7 @@ export class Register implements AfterViewInit{
     const login: LoginModel = {
       id:'',
       email:this.form.value.email!,
-      mdp: '',
+      mdp: this.form.value.mdp!,
       role: '',
       se_souvenir: false,
       fournisseur_auth: 'email'
@@ -53,6 +56,9 @@ export class Register implements AfterViewInit{
   }
   ngAfterViewInit() {
     this.initGoogle();
+  }
+  goLogin(){
+    this.router.navigate(['jerely/login']);
   }
   private initGoogle() {
     if (typeof google === 'undefined' || !google.accounts) {

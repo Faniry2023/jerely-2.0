@@ -1,0 +1,241 @@
+html,
+body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* ton image */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+
+}
+hr{
+    height: 1px;
+    width: 80%;
+    background-color: var(--text-primary);
+}
+::ng-deep .white-spinner circle {
+    stroke: var(--primary) !important;
+}
+
+main {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding-top: 5%;
+    margin-left: 10%;
+    gap: 20px;
+    .action .delete{
+        color: var(--danger);
+    }
+    background-color: var(--surface);
+}
+
+.list-plateform {
+    height: 600px;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: var(--background);
+    border: 1px var(--border) dotted;
+    display: flex;
+    flex-direction: column;
+
+    .action {
+        display: flex;
+        justify-content: center;
+
+        button {
+            cursor: pointer;
+        }
+    }
+
+    .list {
+        margin-top: 5px;
+        height: 100%;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 5px;
+
+        .item {
+            cursor: pointer;
+            background-color: var(--surface);
+            width: 100%;
+
+            h1 {
+                text-align: center;
+                color: var(--text-primary);
+                transition: all 0.3s ease;
+            }
+
+            p {
+                text-align: center;
+                font-style: italic;
+                color: var(--text-secondary)
+            }
+
+            transition: all 0.3s ease;
+        }
+
+        .item:hover {
+            background-color: var(--primary-soft);
+
+            h1 {
+                margin-bottom: 25px;
+            }
+        }
+
+        .item.active {
+            background-color: var(--surface-select);
+        }
+    }
+}
+
+main .detail {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    p {
+        border: 2px var(--info) solid;
+        color: var(--info);
+        padding: 20px;
+        border-radius: 10px;
+        letter-spacing: 3px;
+    }
+}
+main .list-info{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 300px;
+    a{
+        width: 300px;
+        cursor: pointer;
+        background-color: var(--primary);
+        width: 100%;
+        text-align: center;
+        padding: 10px 5px;
+        color: white;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+    }
+    a:hover{
+        background-color:var(--primary-hover);
+    }
+    a.selected{
+        border-left: 25px var(--surface) solid;
+        background-color:var(--primary-hover);
+    }
+}
+main .detail-pl {
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 50px;
+    flex: 1;
+    .inf {
+        cursor: pointer;
+        height: 100%;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        background-color: var(--background);
+        box-shadow: 0 0 5px 1px var(--surface-hover);
+        transition: all 0.3s ease;
+        width: 70%;
+        margin-left: 50px;
+        h2 {
+            width: 100%;
+            text-align: center;
+        }
+    }
+
+    .list-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        width: 100%;
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 80%;
+            gap: 20px;
+            h4,
+            p {
+                margin: 0;
+                padding: 0;
+                color: var(--text-primary);
+            }
+
+            img {
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        .item {
+            .form{
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                 
+            }
+            .form-list{
+                
+                width: 100%;
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+            }
+            .form-list h4{
+                text-align: center;
+            }
+            p {
+                text-align: center;
+                margin: 0;
+                width: 300px;
+                
+            }
+            .form-list p {
+                width: auto;
+                text-align: center;
+                margin: 0;
+            }
+        }
+
+        button {
+            justify-self: flex-end;
+            background-color: var(--primary);
+            border: none;
+            border-radius: 10px;
+            padding: 10px;
+            color: white;
+            margin: 5px 0 15px 0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        button:hover{
+            padding: 10px 15px;
+            background-color: var(--primary-hover);
+        }
+        button.status{
+            background-color: var(--success);
+        }
+    }
+}

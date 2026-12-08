@@ -1,51 +1,72 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <main>
-        <a href="jerely">
-            <div class="logo">
-                <div class="img"><img src="borcelle.png" alt=""></div>
-            </div>
-        </a>
-        @if (!authStore.await_code()){
-            <div class="formulaire">
-                <div class="titre"><h1>S'inscrire</h1></div>
-                <div class="forms">
-                    <form [formGroup]="form" (ngSubmit)="submit()">
-                        <div class="input">
-                            <input type="email" placeholder="votre email..." formControlName="email">
-                        </div>
-                         @if (authStore.isLoading()) {
-                            <mat-spinner class="white-spinner" [diameter]="30" [strokeWidth]="5"></mat-spinner>
-                         }@else {
-                            <button type="submit">Continuer</button>
-                         }
-                        
-                    </form>
-                </div>
-                <!-- <div class="btn">
-                    <a>Continuer avec google <img src="google.png" alt="logo google"></a>
-                </div> -->
-                <hr>
-                @if(!authStore.isLoading()){
-                    <div class="btn">
-                        <div #googleBtn></div>
-                    </div>
-                }
+<main class="auth">
+  <a routerLink="/jerely" class="auth-logo" aria-label="Retour à l'accueil">
+    <img src="Jerely-cp.png" alt="Jerely">
+  </a>
 
-                <p>vous avez déjà un compte? <a href="jerely/login"> Se connecter</a></p>
-                @if(authStore.isError()){
-                    <p class="erreur">{{authStore.error()}}</p>
-                }
-            </div>
-        }@else {
-            <app-validationcode></app-validationcode>
+  @if (!authStore.await_code()) {
+    <div class="auth-carte">
+      <h1>Créer un compte</h1>
+      <p class="auth-sous-titre">Quelques instants suffisent pour commencer.</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="champ">
+          <label for="reg-email">Adresse e-mail</label>
+          <input id="reg-email" type="email" placeholder="votre email..." formControlName="email" autocomplete="email">
+          @if (form.get('email')?.touched && form.get('email')?.invalid) {
+            <small>Saisissez une adresse e-mail valide.</small>
+          }
+        </div>
+
+        <div class="champ">
+          <label for="reg-mdp">Mot de passe</label>
+          <div class="champ-mdp">
+            <input id="reg-mdp" [type]="voirMdp() ? 'text' : 'password'" placeholder="votre mot de passe..."
+              formControlName="mdp" autocomplete="new-password">
+            <button type="button" class="oeil" (click)="voirMdp.set(!voirMdp())"
+              [attr.aria-label]="voirMdp() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'">
+              @if (!voirMdp()) { <img src="o-bb.png" alt=""> } @else { <img src="o-b.png" alt=""> }
+            </button>
+          </div>
+          @if (form.get('mdp')?.touched && form.get('mdp')?.invalid) {
+            <small>Le mot de passe doit contenir au moins 8 caractères.</small>
+          }
+        </div>
+
+        <div class="champ">
+          <label for="reg-confirm">Confirmer le mot de passe</label>
+          <div class="champ-mdp">
+            <input id="reg-confirm" [type]="voirConfirm() ? 'text' : 'password'" placeholder="confirmer votre mot de passe..."
+              formControlName="confirmMdp" autocomplete="new-password">
+            <button type="button" class="oeil" (click)="voirConfirm.set(!voirConfirm())"
+              [attr.aria-label]="voirConfirm() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'">
+              @if (!voirConfirm()) { <img src="o-bb.png" alt=""> } @else { <img src="o-b.png" alt=""> }
+            </button>
+          </div>
+          @if (form.get('confirmMdp')?.touched && form.get('confirmMdp')?.value !== form.get('mdp')?.value) {
+            <small>Les mots de passe ne correspondent pas.</small>
+          }
+        </div>
+
+        @if (authStore.isLoading()) {
+          <div class="chargement"><mat-spinner [diameter]="30" [strokeWidth]="5"></mat-spinner></div>
+        } @else {
+          <button type="submit" class="auth-btn">Continuer</button>
         }
-    </main>
-</body>
-</html>
+      </form>
+
+      @if (authStore.isError()) {
+        <p class="erreur" role="alert">{{ authStore.error() }}</p>
+      }
+
+      <div class="separateur"><span>ou</span></div>
+
+      <div class="google" [class.masque]="authStore.isLoading()">
+        <div #googleBtn></div>
+      </div>
+
+      <p class="auth-lien">Vous avez déjà un compte ? <a (click)="goLogin()">Se connecter</a></p>
+    </div>
+  } @else {
+    <app-validationcode></app-validationcode>
+  }
+</main>

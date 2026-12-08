@@ -1,0 +1,129 @@
+header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px 0;
+
+    img {
+        border-radius: 30px;
+        overflow: hidden;
+        height: 40px;
+        width: auto;
+        margin-left: 20px;
+    }
+    .navbar{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 50px;
+        a{
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+            letter-spacing: 2px;
+            padding: 10px 0;
+            transition: all 0.3s ease;
+        }
+        a.active{
+            border-bottom: 2px white dotted;
+        }
+        a:hover{
+            border-bottom: 2px white solid;
+        }
+    }
+
+    button {
+        background-color: #FE5442;
+        color: rgb(255, 255, 255);
+        padding: 10px 30px;
+        font-weight: 600;
+        font-size: 18px;
+        letter-spacing: 2px;
+        width: 250px;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 1px rgba(255, 255, 255, 0.014) solid;
+        margin-right: 20px;
+    }
+
+    button:hover {
+        background-color: #db3f2d;
+        letter-spacing: 3px;
+        border: 1px white solid;
+    }
+}
+
+main {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 10%;
+    .right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-end;
+        margin-top: 10%;
+        margin-left: 50px;
+        width: 50%;
+
+        h1 {
+            margin: 0;
+            padding: 0;
+            color: #FE5442;
+            font-size: 70px;
+            height: auto;
+            line-height: 1.2;
+            letter-spacing: 2px;
+        }
+
+        p {
+            margin: 30px 0 20px 0;
+            padding: 0;
+            color: white;
+            font-size: 20px;
+            letter-spacing: 3px;
+            line-height: 1.2;
+        }
+
+        button {
+            background-color: transparent;
+            color: white;
+            border: 2px #FE5442 solid;
+            border-radius: 10px;
+            width: 300px;
+            padding: 20px 0;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            border-radius: 10px 50px 50px 10px;
+            border-right: 20px #FE5442 solid;
+            width: 400px;
+            letter-spacing: 5px;
+        }
+    }
+
+    .left {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+        .demo {
+            width: 80%;
+            height: auto;
+            border-radius: 16px;
+            object-fit: cover;
+            pointer-events: none;
+            /* la vidéo ne réagit à aucun clic ni survol */
+        }
+    }
+}

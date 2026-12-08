@@ -1,0 +1,39 @@
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { catchError, Observable, throwError } from 'rxjs';
+import { AllDataPlHelper } from '../../helpers/all-data-pl-helper';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class PlateformeService {
+  private baseUrl = "https://localhost:7207/";
+  private httpClient = inject(HttpClient);
+
+  add(model: AllDataPlHelper, imgLogo: File, imgIco: File): Observable<AllDataPlHelper>{
+    const form = new FormData();
+    form.append("all_data_pl", JSON.stringify(model));
+    form.append("logo", imgLogo);
+    form.append("ico", imgIco);
+    console.log(form);
+    return this.httpClient.post<AllDataPlHelper>(this.baseUrl + 'api/pl/new', form, {withCredentials:true})
+    .pipe(catchError(this.handleError));
+  }
+
+  private handleError(error: HttpErrorResponse) {
+    if (error.error?.title && error.error?.detail) {
+      // Erreur ProblemDetails (provenant de .NET 8)
+      return throwError(() => ({
+        status: error.status,
+        title: error.error.title,
+        detail: error.error.detail
+      }));
+    }
+    // Erreur générique
+    return throwError(() => ({
+      status: error.status,
+      title: "Erreur inconnue",
+      detail: "Une erreur inattendue est survenue."
+    }));
+  }
+}

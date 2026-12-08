@@ -1,0 +1,8 @@
+.produits { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.produit { display: flex; flex-direction: column; gap: 6px; }
+.produit ul { margin: 14px 0 22px; padding-left: 20px; color: var(--text-soft); line-height: 1.9; }
+.produit .btn { margin-top: auto; text-align: center; }
+.statut { align-self: flex-start; margin-bottom: 14px; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+.dispo { background: rgba(46, 160, 67, 0.18); color: #2ea043; }
+.bientot { background: rgba(170, 181, 199, 0.18); color: var(--text-soft); }
+.futurs { margin-top: 40px; text-align: center; color: var(--text-soft); }

@@ -1,0 +1,8 @@
+.duo { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-bottom: 70px; }
+.titre-modules { margin-bottom: 30px; }
+
+.faq { max-width: 800px; }
+details { margin-bottom: 12px; padding: 18px 22px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+summary { cursor: pointer; font-weight: 600; }
+details[open] summary { color: var(--primary); }
+details p { margin: 12px 0 0; color: var(--text-soft); line-height: 1.6; }
