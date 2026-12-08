@@ -1,0 +1,42 @@
+<header [class.scrolled]="scrolled()">
+  <a routerLink="/jerely" class="logo"><img src="Jerely-cp.png" alt="Jerely"></a>
+
+  <nav [class.open]="menuOuvert()" (click)="menuOuvert.set(false)">
+    <a routerLink="/jerely" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
+    <a routerLink="/jerely/produits" routerLinkActive="active">Nos produits</a>
+    <a routerLink="/jerely/tarifs" routerLinkActive="active">Tarifs</a>
+    <a routerLink="/jerely/a-propos" routerLinkActive="active">À propos</a>
+    <a routerLink="/jerely/contact" routerLinkActive="active">Contact</a>
+  </nav>
+
+  <div class="actions">
+    <button type="button" class="theme" (click)="basculerTheme()" aria-label="Changer de thème">
+      {{ theme() === 'dark' ? '☀' : '☾' }}
+    </button>
+    <a routerLink="/jerely/login" class="lien">Connexion</a>
+    <a routerLink="/jerely/register" class="cta">Créer ma plateforme</a>
+    <button type="button" class="burger" (click)="menuOuvert.set(!menuOuvert())" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main class="contenu">
+  <router-outlet />
+</main>
+
+<footer>
+  <div class="container pied">
+    <div>
+      <strong class="marque">JERELY</strong>
+      <p>Votre plateforme, prête en quelques heures.</p>
+    </div>
+    <div class="pied-liens">
+      <a routerLink="/jerely/produits">Nos produits</a>
+      <a routerLink="/jerely/tarifs">Tarifs</a>
+      <a routerLink="/jerely/a-propos">À propos</a>
+      <a routerLink="/jerely/contact">Contact</a>
+    </div>
+  </div>
+  <p class="copy">© 2026 JERELY. Tous droits réservés.</p>
+</footer>

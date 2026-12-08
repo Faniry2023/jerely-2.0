@@ -1,0 +1,258 @@
+@if(newPlateform()){
+<app-new [(new_pl)]="newPlateform"></app-new>
+}@else {
+ <main>
+    <div class="list-plateform">
+        <div class="action">
+            <input type="text" placeholder="recherche...">
+            <button (click)="newPlateform.set(!newPlateform())"><mat-icon>add</mat-icon></button>
+            <button class="delete"><mat-icon>delete</mat-icon></button>
+        </div>
+        <div class="list">
+            <div class="item">
+               <h1>Favii</h1>
+               <p>Faniry Acheter Vendre</p>
+            </div>
+            <div class="item active">
+               <h1>Fav</h1>
+               <p>Faniry Acheter Vendre</p>
+            </div>
+        </div>
+    </div>
+    <!-- <div class="detail">
+      <p>séléctionner un plateforme pour voir son configuration</p>
+      <mat-spinner class="white-spinner" [diameter]="100" [strokeWidth]="10"></mat-spinner>
+    </div> -->
+   <div class="list-info">
+      <a [class.selected]="select_menu() == 'Plateforme'" (click)="select_menu.set('Plateforme')">Plateforme</a>
+      <a [class.selected]="select_menu() == 'Configuration Plateforme'" (click)="select_menu.set('Configuration Plateforme')">Configuration Plateforme</a>
+      <a [class.selected]="select_menu() == 'Configuration de l\'utilisateur'" (click)="select_menu.set('Configuration de l\'utilisateur')">Configuration de l'utilisateur</a>
+      <a [class.selected]="select_menu() == 'Configuration du produit'" (click)="select_menu.set('Configuration du produit')">Configuration du produit</a>
+      <a [class.selected]="select_menu() == 'Information produit'" (click)="select_menu.set('Information produit')">Information produit</a>
+      <a [class.selected]="select_menu() == 'Information utilisateur'" (click)="select_menu.set('Information utilisateur')">Information utilisateur</a>
+      <a [class.selected]="select_menu() == ''" (click)="select_menu.set('')">Visiter</a>
+   </div>
+   <div class="detail-pl">
+      @if(select_menu() == "Plateforme"){
+      <div class="inf">
+         <h2>Plateforme</h2>
+         <hr>
+         <div class="list-item">
+            <div class="item">
+               <h4>Type de plateforme:</h4>
+               <p>E-commerce</p>
+            </div>
+            <hr>
+            <div class="item">
+               <h4>Nom du plateforme:</h4>
+               <p>FAV</p>
+            </div>
+            <hr>
+            <div class="item">
+               <h4>Slogan:</h4>
+               <p>Faniry-Acheter-Vendre</p>
+            </div>
+            <hr>
+            <div class="item">
+               <h4>Description:</h4>
+               <p>FAV est une plateforme de vente en ligne ou tout le monde peut vendre et acheter.FAV est une plateforme de vente en ligne ou tout le monde peut vendre et acheter.FAV est une plateforme de vente en ligne ou tout le monde peut vendre et acheter.FAV est une plateforme de vente en ligne ou tout le monde peut vendre et acheter.</p>
+            </div>
+            <hr>
+            <div class="item">
+               <h4>Nom de la compagny:</h4>
+               <p>Fav compagny</p>
+            </div>
+            <hr>
+            <div class="item">
+               <h4>Email entreprise:</h4>
+               <p>fav@gmail.com</p>
+            </div>
+            <hr>
+            <div class="item">
+               <h4>Date de creation:</h4>
+               <p>15 Juillet 2026 à 11h21</p>
+            </div>
+            <hr>
+            <div class="item">
+               <h4>Dernier modification:</h4>
+               <p>15 Juillet 2026 à 11h21</p>
+            </div>
+            <hr>
+            <button>Modifier</button>
+            <button class="status">Status active</button>
+         </div>
+      </div>
+      }
+      @else if(select_menu() == "Configuration Plateforme"){
+      <div class="inf">
+         <h2>Configuration de la plateforme</h2>
+         <hr>
+         <div class="list-item">
+            <div class="item">
+               <h4>Logo de l'entreprise:</h4>
+               <img src="nos-client/m.jpg" alt="">
+            </div>
+            <hr>
+            <div class="item">
+               <h4>Icône de l'entreprise:</h4>
+               <img src="nos-client/m.jpg" alt="">
+            </div>
+            <hr>
+            <div class="item">
+               <h4>Couleur primaire:</h4>
+               <p class="color"></p>
+            </div>
+            <hr>
+            <div class="item">
+               <h4>Couleur secondaire:</h4>
+               <p class="color"></p>
+            </div>
+            <hr>
+            <div class="item">
+               <h4>Fond principal:</h4>
+               <p class="color"></p>
+            </div>
+            <hr>
+            <div class="item">
+               <h4>Thème:</h4>
+               <p>Sombre</p>
+            </div>
+            <hr>
+            <div class="item">
+               <h4>Devise:</h4>
+               <p>Ariary</p>
+            </div>
+            <hr>
+            <div class="item">
+               <h4>Zone:</h4>
+               <p>Madagascar</p>
+            </div>
+            <hr>
+            <button>Modifier</button>
+         </div>
+      </div>
+      } @else if (select_menu() == "Configuration de l\'utilisateur") {
+      <div class="inf">
+         <h2>Configuration de l'utilisateur</h2>
+         <hr>
+         <div class="list-item">
+            <div class="item">
+               <h4>Formulaire d'inscription:</h4>
+               <div class="form">
+                  <div class="form-list">
+                     <h4>Nom:</h4>
+                     <p>Texte</p>
+                  </div>
+                  <div class="form-list">
+                     <h4>Age:</h4>
+                     <p>Nombre</p>
+                  </div>
+                  <div class="form-list">
+                     <h4>Email:</h4>
+                     <p>Email</p>
+                  </div>
+                  <div class="form-list">
+                     <h4>Nom:</h4>
+                     <p>Texte</p>
+                  </div>
+               </div>
+            </div>
+            <hr>
+            <div class="item">
+               <h4>Est un photo:</h4>
+               <p>Oui</p>
+            </div>
+            <hr>
+            <div class="item">
+               <h4>Type de l'utilisateur:</h4>
+               <p>Mutli-administrateur</p>
+            </div>
+            <hr>
+            <button>Modifier</button>
+         </div>
+      </div>
+      }@else if (select_menu() == "Configuration du produit") {
+      <div class="inf">
+         <h2>Configuration du produit</h2>
+         <hr>
+         <div class="list-item">
+            <div class="item desc">
+               <h4>Formulaire d'inscription:</h4>
+               <div class="form">
+                  <div class="form-list">
+                     <h4>Nom:</h4>
+                     <p>Texte</p>
+                  </div>
+                  <div class="form-list">
+                     <h4>Age:</h4>
+                     <p>Nombre</p>
+                  </div>
+                  <div class="form-list">
+                     <h4>Email:</h4>
+                     <p>Email</p>
+                  </div>
+                  <div class="form-list">
+                     <h4>Nom:</h4>
+                     <p>Texte</p>
+                  </div>
+               </div>
+            </div>
+            <hr>
+            <div class="item">
+               <h4>Est un photo:</h4>
+               <p>Oui</p>
+            </div>
+            <hr>
+            <div class="item">
+               <h4>Nombre d'image possible:</h4>
+               <p>3</p>
+            </div>
+            <hr>
+            <div class="item">
+               <h4>Mode de paiement:</h4>
+               <p>Aucun</p>
+            </div>
+            <hr>
+            <button>Modifier</button>
+         </div>
+      </div>
+      }@else if(select_menu() == "Information produit"){
+      <div class="inf">
+         <h2>Information produit</h2>
+         <hr>
+         <div class="list-item">
+            <div class="item">
+               <h4>Nombre des produit:</h4>
+               <p>105 produits</p>
+            </div>
+            <hr>
+            <button>Détail</button>
+         </div>
+      </div>
+      }@else if(select_menu() == "Information utilisateur") {
+      <div class="inf">
+         <h2>Information utilisateur</h2>
+         <hr>
+         <div class="list-item">
+            <div class="item">
+               <h4>Nombre des utilisateur:</h4>
+               <p>105 utilisateur</p>
+            </div>
+            <hr>
+            <div class="item">
+               <h4>Nombre admin:</h4>
+               <p>5 admin</p>
+            </div>
+            <hr>
+            <div class="item">
+               <h4>Utilisateur en suspension:</h4>
+               <p>06</p>
+            </div>
+            <hr>
+            <button>Détail</button>
+         </div>
+      </div>
+      }
+   </div>
+ </main>
+ }

@@ -1,16 +1,23 @@
-<div class="container">
-    <form [formGroup]="form" (ngSubmit)="submit()">
-        <p>Nous venons de vous envoyer un code de vérification par email. Veuillez consulter votre boîte de réception et saisir le code reçu pour confirmer votre identification.</p>
-        <input type="text" placeholder="XXXXXX" maxlength="6" formControlName="code" >
-        
-        @if(authStore.isLoading()){
-            <mat-spinner class="white-spinner" [diameter]="30" [strokeWidth]="5"></mat-spinner>
-        }@else {
-            <button type="submit">Continuer</button>
-        }
-        
-    </form>
-    @if(authStore.isError()){
-        <p class="erreur">{{authStore.error()}}</p>
+<div class="auth-carte">
+  <span class="material-icons auth-icone">mark_email_read</span>
+  <h1>Vérification</h1>
+  <p class="auth-sous-titre">
+    Nous venons de vous envoyer un code de vérification par e-mail. Consultez votre boîte de réception
+    et saisissez le code reçu pour confirmer votre identification.
+  </p>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <input class="code-input" type="text" inputmode="numeric" autocomplete="one-time-code"
+      placeholder="XXXXXX" maxlength="6" formControlName="code" aria-label="Code de vérification">
+
+    @if (authStore.isLoading()) {
+      <div class="chargement"><mat-spinner [diameter]="30" [strokeWidth]="5"></mat-spinner></div>
+    } @else {
+      <button type="submit" class="auth-btn">Continuer</button>
     }
+  </form>
+
+  @if (authStore.isError()) {
+    <p class="erreur" role="alert">{{ authStore.error() }}</p>
+  }
 </div>

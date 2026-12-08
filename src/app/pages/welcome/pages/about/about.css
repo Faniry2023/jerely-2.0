@@ -1,0 +1,2 @@
+.duo { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-bottom: 70px; }
+.titre-valeurs { margin-bottom: 30px; }

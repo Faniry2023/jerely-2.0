@@ -1,0 +1,48 @@
+<section class="section container">
+  <div class="section-titre" reveal>
+    <h2>Parlons de votre projet.</h2>
+    <p>Une question, un besoin particulier ou une demande d'information ? Notre équipe est disponible pour vous accompagner.</p>
+  </div>
+
+  @if (envoye()) {
+    <div class="carte succes" reveal>
+      <span class="material-icons">check_circle</span>
+      <h3>Message envoyé</h3>
+      <p>Merci, nous vous répondrons dès que possible.</p>
+      <button type="button" class="btn btn-ghost" (click)="envoye.set(false)">Envoyer un autre message</button>
+    </div>
+  } @else {
+    <form class="carte formulaire" [formGroup]="form" (ngSubmit)="envoyer()" reveal>
+      <label>Nom complet
+        <input type="text" formControlName="nom">
+        @if (form.controls.nom.touched && form.controls.nom.invalid) { <small>Le nom est obligatoire.</small> }
+      </label>
+
+      <label>Adresse e-mail
+        <input type="email" formControlName="email">
+        @if (form.controls.email.touched && form.controls.email.invalid) { <small>Saisissez une adresse e-mail valide.</small> }
+      </label>
+
+      <label>Sujet
+        <input type="text" formControlName="sujet">
+        @if (form.controls.sujet.touched && form.controls.sujet.invalid) { <small>Le sujet est obligatoire.</small> }
+      </label>
+
+      <label>Type de demande
+        <select formControlName="type">
+          <option value="information">Demande d'information</option>
+          <option value="creation">Création de plateforme</option>
+          <option value="support">Support</option>
+          <option value="autre">Autre</option>
+        </select>
+      </label>
+
+      <label>Message
+        <textarea rows="5" formControlName="message"></textarea>
+        @if (form.controls.message.touched && form.controls.message.invalid) { <small>Le message doit faire au moins 10 caractères.</small> }
+      </label>
+
+      <button type="submit" class="btn btn-primary">Envoyer le message</button>
+    </form>
+  }
+</section>

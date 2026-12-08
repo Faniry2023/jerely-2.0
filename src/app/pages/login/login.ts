@@ -16,16 +16,17 @@ declare const google: any;
   styleUrl: './login.css',
 })
 export class Login implements AfterViewInit{
-
+  voirMdp = signal(false);    
   fb = inject(FormBuilder);
   authStore = inject(AuthStore);
   router = inject(Router);
 
  @ViewChild('googleBtn') googleBtn!: ElementRef;
   private zone = inject(NgZone);
-
   form = this.fb.group({
-    email:['',[Validators.required,Validators.email]]
+    email:['',[Validators.required,Validators.email]],
+    mdp:['',[Validators.required]],
+    remember:[false,[Validators.required]]
   })
   async submit(){
     if(this.form.invalid){
@@ -35,13 +36,17 @@ export class Login implements AfterViewInit{
     const login: LoginModel = {
       id:'',
       email:this.form.value.email!,
-      mdp: '',
+      mdp: this.form.value.mdp!,
       role: '',
-      se_souvenir: false,
+      se_souvenir:this.form.value.remember!,
       fournisseur_auth: 'email'
     }
 
     await this.authStore.Auth(login);
+  }
+
+  goRegister(){
+    this.router.navigate(['jerely/register']);
   }
 
  ngAfterViewInit() {

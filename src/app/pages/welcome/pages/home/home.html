@@ -1,0 +1,173 @@
+<!-- 1. HERO -->
+<section class="container hero">
+  <div class="hero-texte">
+    <h1>Votre plateforme, prête en quelques heures.</h1>
+    <p>Décrivez vos besoins, choisissez vos fonctionnalités et laissez JERELY créer votre plateforme. Sans compétences techniques, sans complications.</p>
+    <div class="hero-actions">
+      <a routerLink="/register" class="btn btn-primary">Créer ma plateforme</a>
+      <a routerLink="/produits" class="btn btn-ghost">Découvrir nos produits</a>
+    </div>
+  </div>
+  <div class="hero-video">
+    <video src="demo.mp4" autoplay loop [muted]="true" playsinline preload="auto"
+      disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback"
+      (contextmenu)="$event.preventDefault()"></video>
+  </div>
+</section>
+
+<!-- 2. LE PROBLÈME -->
+<section class="section container">
+  <div class="section-titre" reveal>
+    <h2>Créer une plateforme ne devrait pas être compliqué.</h2>
+    <p>Aujourd'hui, se lancer sur Internet demande du temps, de l'argent et des connaissances techniques.</p>
+  </div>
+  <div class="grille">
+    <article class="carte" reveal>
+      <span class="material-icons">search</span>
+      <h3>Trouver un développeur</h3>
+      <p>Rechercher un développeur ou une agence, puis lui expliquer son projet.</p>
+    </article>
+    <article class="carte" reveal [revealDelay]="100">
+      <span class="material-icons">payments</span>
+      <h3>Payer la conception</h3>
+      <p>Dépenser de l'argent pour la conception et le développement.</p>
+    </article>
+    <article class="carte" reveal [revealDelay]="200">
+      <span class="material-icons">schedule</span>
+      <h3>Attendre longtemps</h3>
+      <p>Patienter des semaines, parfois des mois, avant d'obtenir un résultat.</p>
+    </article>
+    <article class="carte" reveal [revealDelay]="300">
+      <span class="material-icons">settings</span>
+      <h3>Configurer</h3>
+      <p>Gérer les configurations techniques et les différentes fonctionnalités.</p>
+    </article>
+    <article class="carte" reveal [revealDelay]="400">
+      <span class="material-icons">dns</span>
+      <h3>Trouver un hébergement</h3>
+      <p>Choisir un hébergement et un nom de domaine, puis les configurer.</p>
+    </article>
+    <article class="carte" reveal [revealDelay]="500">
+      <span class="material-icons">build</span>
+      <h3>Assurer la maintenance</h3>
+      <p>S'occuper de la maintenance de la plateforme dans le temps.</p>
+    </article>
+  </div>
+  <p class="message" reveal>JERELY simplifie tout ce processus avec des plateformes préconçues et personnalisables.</p>
+</section>
+
+<!-- 3. COMMENT ÇA MARCHE -->
+<section class="section container">
+  <div class="section-titre" reveal>
+    <h2>Votre plateforme en quelques étapes.</h2>
+  </div>
+  <div class="grille">
+    <article class="carte etape" reveal>
+      <div class="numero">1</div>
+      <h3>Décrivez votre activité</h3>
+      <p>Renseignez les informations concernant votre entreprise et vos besoins.</p>
+    </article>
+    <article class="carte etape" reveal [revealDelay]="150">
+      <div class="numero">2</div>
+      <h3>Choisissez vos fonctionnalités</h3>
+      <p>Sélectionnez les outils nécessaires au fonctionnement de votre plateforme.</p>
+    </article>
+    <article class="carte etape" reveal [revealDelay]="300">
+      <div class="numero">3</div>
+      <h3>Laissez JERELY travailler</h3>
+      <p>Votre demande est traitée et votre plateforme est préparée.</p>
+    </article>
+    <article class="carte etape" reveal [revealDelay]="450">
+      <div class="numero">4</div>
+      <h3>Votre plateforme est prête</h3>
+      <p>Recevez votre lien d'accès et commencez votre activité.</p>
+    </article>
+  </div>
+</section>
+
+<!-- 4. NOS PRODUITS -->
+<section class="section container">
+  <div class="section-titre" reveal>
+    <h2>Une solution adaptée à votre activité.</h2>
+  </div>
+  <div class="grille produits">
+    <article class="carte" reveal>
+      <span class="material-icons">storefront</span>
+      <h3>E-commerce</h3>
+      <p>Créez votre propre boutique en ligne pour présenter et vendre vos produits : gestion des produits, catégories, commandes, clients et stocks.</p>
+      <a routerLink="/produits" class="btn btn-ghost">Découvrir le produit</a>
+    </article>
+    <article class="carte" reveal [revealDelay]="150">
+      <span class="material-icons">school</span>
+      <h3>E-learning</h3>
+      <p>Une plateforme de formation en ligne pour les organismes de formation, établissements scolaires et formateurs.</p>
+      <button type="button" class="btn btn-ghost" disabled>Bientôt disponible</button>
+    </article>
+  </div>
+</section>
+
+<!-- 5. POURQUOI JERELY -->
+<section class="section container">
+  <div class="section-titre" reveal>
+    <h2>Concentrez-vous sur votre activité. Nous nous occupons du reste.</h2>
+  </div>
+  <div class="grille">
+    <article class="carte" reveal>
+      <span class="material-icons">touch_app</span>
+      <h3>Simplicité</h3>
+      <p>Aucune connaissance technique nécessaire pour effectuer une demande de création.</p>
+    </article>
+    <article class="carte" reveal [revealDelay]="100">
+      <span class="material-icons">bolt</span>
+      <h3>Rapidité</h3>
+      <p>Une plateforme opérationnelle en quelques heures selon le processus de traitement.</p>
+    </article>
+    <article class="carte" reveal [revealDelay]="200">
+      <span class="material-icons">tune</span>
+      <h3>Personnalisation</h3>
+      <p>Une plateforme adaptée aux besoins de chaque entreprise.</p>
+    </article>
+    <article class="carte" reveal [revealDelay]="300">
+      <span class="material-icons">extension</span>
+      <h3>Fonctionnalités adaptées</h3>
+      <p>Sélectionnez uniquement les outils dont vous avez besoin.</p>
+    </article>
+    <article class="carte" reveal [revealDelay]="400">
+      <span class="material-icons">dashboard</span>
+      <h3>Gestion simplifiée</h3>
+      <p>Administrez votre activité depuis votre propre plateforme.</p>
+    </article>
+    <article class="carte" reveal [revealDelay]="500">
+      <span class="material-icons">trending_up</span>
+      <h3>Évolutivité</h3>
+      <p>Ajoutez des fonctionnalités selon les possibilités du produit et vos besoins.</p>
+    </article>
+  </div>
+</section>
+
+<!-- 6. INTELLIGENCE ARTIFICIELLE -->
+<section class="section container ia-grille">
+  <div reveal>
+    <h2>L'intelligence artificielle au service de votre projet.</h2>
+    <p class="ia-intro">JERELY prévoit une assistance IA qui aide à comprendre vos besoins et à proposer une configuration adaptée. Vous gardez la main : vous vérifiez et validez chaque proposition.</p>
+  </div>
+  <div class="carte" reveal [revealDelay]="150">
+    <p class="ia-question"><span class="material-icons">chat</span> « Je veux créer une boutique de vêtements. »</p>
+    <p class="ia-titre">JERELY peut vous proposer :</p>
+    <ul>
+      <li>Les fonctionnalités pertinentes</li>
+      <li>Les catégories nécessaires</li>
+      <li>Les options de personnalisation</li>
+      <li>Une configuration adaptée à votre activité</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7. APPEL À L'ACTION -->
+<section class="section container">
+  <div class="cta-final" reveal>
+    <h2>Votre projet peut commencer aujourd'hui.</h2>
+    <p>Quelques informations suffisent pour commencer la création de votre plateforme.</p>
+    <a routerLink="/register" class="btn">Créer ma plateforme</a>
+  </div>
+</section>

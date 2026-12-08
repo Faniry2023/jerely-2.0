@@ -1,0 +1,27 @@
+main{
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 10px;
+    .error{
+        width: 100%;
+    }
+    p{
+        color: var(--danger);
+    }
+    button{
+        background-color: transparent;
+        color: var(--danger);
+        border: 2px var(--danger) solid;
+        padding: 10px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    button:hover{
+        box-shadow:  0 0 5px 1px gray;
+    }
+}

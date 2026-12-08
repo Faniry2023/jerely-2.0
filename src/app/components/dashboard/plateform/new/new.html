@@ -1,0 +1,303 @@
+<main>
+    <div class="step-indication">
+        <h1>{{title()[step() - 1]}}</h1>
+        <div class="number-step">
+            <div class="step" style="cursor: pointer;" [class.step-now]="step_list().includes(0)" 
+            [class.active]="step() == 0" (click)="new_pl.set(false)"><mat-icon>west</mat-icon></div>
+            <hr [class.step-now]="step_list().includes(1)">
+            <div class="step" [class.step-now]="step_list().includes(1)" [class.active]="step() == 1">1</div>
+            <hr [class.step-now]="step_list().includes(2)">
+            <div class="step" [class.step-now]="step_list().includes(2)" [class.active]="step() == 2">2</div>
+            <hr [class.step-now]="step_list().includes(3)">
+            <div class="step" [class.step-now]="step_list().includes(3)" [class.active]="step() == 3">3</div>
+            <hr [class.step-now]="step_list().includes(4)">
+            <div class="step" [class.step-now]="step_list().includes(4)" [class.active]="step() == 4">4</div>
+        </div>
+    </div>
+    @if(step() == 1){
+    <div class="id-pl">
+        <form [formGroup]="id_plFormGroup" (ngSubmit)="add()">
+            <select formControlName="pl_type">
+                <option value="" selected hidden>Type du plateforme</option>
+                <option value="e-commerce">E-Commerce</option>
+                <option value="e-learning">E-learning</option>
+            </select>
+            <input type="text" placeholder="Nom du site" formControlName="name">
+            <input type="text" placeholder="Slogan" formControlName="slug">
+            <textarea name="" id="" placeholder="déscription de votre site" formControlName="des"></textarea>
+            <input type="text" placeholder="Nom de la company" formControlName="name_compagny">
+            <input type="email" placeholder="Email de l'entreprise" formControlName="email">
+            <div class="btn">
+                <button type="button">Annuler</button>
+                <button type="submit">Suivant</button>
+            </div>
+        </form>
+    </div>
+    }
+    @if (step() == 2) {
+    <div class="id-conf">
+        <form [formGroup]="id_confFormGroup" (ngSubmit)="add()">
+            <div class="up-im">
+                <input type="file" name="logo" #imageLogo hidden (change)="onFileChange($event,'logo')">
+                <button type="button" (click)="imageLogo.click()">
+                    @if(imageLogo.files?.[0]?.name != null){
+                    {{imageLogo.files?.[0]?.name}}
+                    }@else{Upload file}
+                    <mat-icon>upload</mat-icon>
+                </button>
+                <img [src]="(imgPreviewLogo() == null) ? defaultimg : imgPreviewLogo()" width="30">
+            </div>
+            <div class="up-im">
+                <input type="file" name="icon" #imageIco hidden (change)="onFileChange($event,'ico')">
+                <button type="button" (click)="imageIco.click()">
+                    @if(imageIco.files?.[0]?.name != null){
+                    {{imageIco.files?.[0]?.name}}
+                    }@else{Upload file}
+                    <mat-icon>upload</mat-icon>
+                </button>
+                <img [src]="(imgPreviewIco() == null) ? defaultimg : imgPreviewIco()" width="30">
+            </div>
+            <div class="up-im">
+                <label for="pri">Couleur première (#225544)</label>
+                <input type="color" placeholder="Slogan" id="pri" formControlName="c_p">
+            </div>
+            <div class="up-im">
+                <label for="sec">Couleur Secondaire (#225544)</label>
+                <input type="color" placeholder="Slogan" id="sec" formControlName="c_s">
+            </div>
+            <div class="up-im">
+                <label for="bac">Fond (#225544)</label>
+                <input type="color" placeholder="Slogan" id="bac" formControlName="bac">
+            </div>
+            <div class="select">
+                <select formControlName="theme">
+                    <option value="" selected hidden>Theme</option>
+                    <option value="Clair">Clair</option>
+                    <option value="Nuit">Nuit</option>
+                </select>
+            </div>
+            <input type="text" placeholder="Devise" formControlName="devise">
+            <input type="text" placeholder="Zone visé" formControlName="zone">
+            <div class="btn">
+                <button type="button" (click)="min()">Retour</button>
+                <button type="submit">Suivant</button>
+            </div>
+        </form>
+    </div>
+
+
+    }
+    @if(step() == 3){
+    <p class="info-type-web">Pour cette type de plateforme, un authentification est obligatoire et déja integrer</p>
+    <div class="id-uti">
+        <form [formGroup]="conf_userFormGroup" (ngSubmit)="add()">
+            <div class="add-des">
+                <input class="add" #desc type="text" name="descri-one"
+                    (keydown.enter)="ajouter(desc,type); $event.preventDefault()" placeholder="Inscription utilisateur">
+                <select #type>
+                    <option value="" disabled selected hidden>Type</option>
+                    <option value="text">Texte</option>
+                    <option value="number">Nombre</option>
+                    <option value="date">Date</option>
+                    <option value="email">Email</option>
+                    <option value="tel">Téléphone</option>
+                    <option value="password">Mot de passe</option>
+                </select>
+                <button type="button" (click)="ajouter(desc,type)"><mat-icon>add</mat-icon></button>
+            </div>
+            @if (champsUti().length > 0) {
+            <div class="list-des">
+                @for (item of champsUti(); track $index) {
+                <div class="item">
+                    <p>{{item.name}} : ({{item.type}})</p>
+                    <button type="button" (click)="delete($index)"><mat-icon>delete</mat-icon></button>
+                </div>
+                }
+            </div>
+            }
+            <div class="ph">
+                <h2>Ajouter un photo</h2>
+                <div class="all-choice">
+                    <div class="choice" [class.active]="addPhoto_user()" (click)="addPhoto_user.set(!addPhoto_user())">
+                        Oui</div>
+                    <div class="choice" [class.active]="!addPhoto_user()" (click)="addPhoto_user.set(!addPhoto_user())">
+                        Non</div>
+                </div>
+            </div>
+            <select formControlName="type_user">
+                <option value="" selected hidden>Type utilisateur</option>
+                <option value="Administrateur unique">Administrateur unique</option>
+                <option value="Multi-administrateur">Multi-administrateur</option>
+            </select>
+            <div class="btn">
+                <button type="button" (click)="min()">Retour</button>
+                <button type="submit">Suivant</button>
+            </div>
+        </form>
+    </div>
+    }
+    @if(step() == 4){
+    <p class="info-type-web">Pour cette type de plateforme, un authentification est obligatoire et déja integrer</p>
+    <div class="id-prod">
+        <form [formGroup]="conf_prodFormGroup" (ngSubmit)="add()">
+            <div class="add-des">
+                <input class="add" #desc type="text" name="descri-one"
+                    (keydown.enter)="ajouter(desc,type); $event.preventDefault()" placeholder="Inscription utilisateur">
+                <select #type>
+                    <option value="" disabled selected hidden>Type</option>
+                    <option value="text">Texte</option>
+                    <option value="number">Nombre</option>
+                    <option value="date">Date</option>
+                    <option value="email">Email</option>
+                    <option value="tel">Téléphone</option>
+                    <option value="checkbox">Case à cocher</option>
+                    <option value="radio">Choix unique</option>
+                </select>
+                <button type="button" (click)="ajouter(desc,type)"><mat-icon>add</mat-icon></button>
+            </div>
+            @if (champsProd().length > 0) {
+            <div class="list-des">
+                @for (item of champsProd(); track $index) {
+                <div class="item">
+                    <p>{{item.name}} : ({{item.type}})</p>
+                    <button type="button" (click)="delete($index)"><mat-icon>delete</mat-icon></button>
+                </div>
+                }
+            </div>
+            }
+            <div class="ph">
+                <h2>Ajouter un photo</h2>
+                <div class="all-choice">
+                    <div class="choice" [class.active]="addPhoto_product() == 0" (click)="addPhoto_product.set(0)">
+                        Plusieur photo</div>
+                    <div class="choice" [class.active]="addPhoto_product() == 1" (click)="addPhoto_product.set(1)">1
+                        photo</div>
+                    <div class="choice" [class.active]="addPhoto_product() == 2" (click)="addPhoto_product.set(2)">Non
+                    </div>
+                </div>
+                @if(addPhoto_product() == 0){
+                <input type="number" placeholder="Nombre de photo du produit" formControlName="nb_photo">
+                }
+            </div>
+            <select formControlName="md_pay">
+                <option value="" selected hidden>Ajouter mode de paiment</option>
+                <option value="non">Non</option>
+                <option value="PaySIm">PaySim</option>
+                <option value="Visa">Visa</option>
+                <option value="Mobile Money">Mobile money</option>
+            </select>
+            <div class="btn">
+                <button type="button" (click)="min()">Retour</button>
+                <button type="button" (click)="add()">Enregistré</button>
+            </div>
+        </form>
+    </div>
+    }
+</main>
+@if (step()> 1 ) {
+<div class="info">
+    <h2>Identités du plateforme</h2>
+    <div class="one">
+        <h3>Type du site : </h3>
+        <p>{{id_pla()?.pl_type}}</p>
+    </div>
+    <div class="one">
+        <h3>Nom du site : </h3>
+        <p>{{id_pla()?.name}}</p>
+    </div>
+    <div class="one">
+        <h3>Slogan du site : </h3>
+        <p>{{id_pla()?.slug}}</p>
+    </div>
+    <div class="one">
+        <h3>Description : </h3>
+        <p>{{id_pla()?.description}}</p>
+    </div>
+    <div class="one">
+        <h3>Nom du compagny : </h3>
+        <p>{{id_pla()?.compagny_name}}</p>
+    </div>
+    <div class="one">
+        <h3>Email de l'entreprise : </h3>
+        <p>{{id_pla()?.email}}</p>
+    </div>
+    <button type="button" (click)="update(1)">Modifier</button>
+
+    @if (step() >= 3) {
+    <h2>Configuration du plateform</h2>
+    <div class="one">
+        <h3>Logo : </h3>
+        <img [src]="imgPreviewLogo()" width="30" height="30" alt="">
+    </div>
+    <div class="one">
+        <h3>Icon : </h3>
+        <img [src]="imgPreviewIco()" width="30" height="30" alt="">
+    </div>
+    <div class="one">
+        <h3>Couleur principale : </h3>
+        <p style="width:50px;height: 10px;" [style.background-color]="conf_plat()?.primary_color"></p>
+    </div>
+    <div class="one">
+        <h3>Couleur Secondaire : </h3>
+        <p style="width:50px;height: 10px;" [style.background-color]="conf_plat()?.secondary_color"></p>
+    </div>
+    <div class="one">
+        <h3>Fond : </h3>
+        <p style="width:50px;height: 10px;" [style.background-color]="conf_plat()?.background"></p>
+    </div>
+    <div class="one">
+        <h3>Thème : </h3>
+        <p>
+            @if(conf_plat()?.theme){
+            Claire
+            }@else { Sombre}
+        </p>
+    </div>
+    <div class="one">
+        <h3>Devise : </h3>
+        <p>{{conf_plat()?.currency}}</p>
+    </div>
+    <div class="one">
+        <h3>Zone : </h3>
+        <p>{{conf_plat()?.timezone}}</p>
+    </div>
+    <button type="button" (click)="update(2)">Modifier</button>
+    }
+    @if (step() == 4) {
+    <h2>Information Utilisateur</h2>
+    <div class="one">
+        <h3>Authentification : </h3>
+        <p>Oui</p>
+    </div>
+    <div class="one">
+        <h3>Ajout photo : </h3>
+        <p>
+            @if(config_user()?.is_photo){Oui}
+            @else {Non}
+        </p>
+    </div>
+    <div class="one">
+        <h3>Type utilisateur : </h3>
+        <p>{{config_user()?.type_user}}</p>
+    </div>
+
+    <div class="one">
+        <h3>Les champs : </h3>
+        <div class="list">
+            @for (item of config_user()?.description; track $index) {
+            <p>{{item.name}} ({{item.type}})</p>
+            }
+        </div>
+    </div>
+
+    <button type="button" (click)="update(3)">Modifier</button>
+    }
+</div>
+
+}
+@if (plateformeStore.isLoading()) {
+    <div class="overlay">
+        <mat-spinner diameter="50"></mat-spinner>
+        <p>Chargement...</p>
+    </div>
+}

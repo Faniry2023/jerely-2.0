@@ -1,50 +1,162 @@
-/* You can add global styles to this file, and also import other style files */
-
-:root{
-    --primary: #FE5442;
-    --primary-hover: #E94334;
-    --primary-soft: #FFF0ED;
-
-    --background: #F4F6FA;
-    --surface: #FFFFFF;
-    --surface-secondary: #F7F8FA;
-    --surface-hover: #b4b4b4;
-
-    --text-primary: #101828;
-    --text-secondary: #64748B;
-
-    --border: #E5E9F0;
-
-    --success: #10B981;
-    --warning: #F59E0B;
-    --danger: #EF4444;
-    --info: #3B82F6;
-
-    color-scheme: light;
+/* ===== Thème ===== */
+:root {
+  --primary: #FE5442;
+  --bg: #142130;
+  --bg-image:
+    radial-gradient(circle at 50% 55%, rgba(254, 84, 66, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 100% 100%, rgba(243, 237, 224, 0.35) 0%, transparent 40%);
+  --surface: #0D1B32;
+  --text: #FFFFFF;
+  --text-soft: #AAB5C7;
+  --border: rgba(255, 255, 255, 0.12);
+}
+:root[data-theme="light"] {
+  --bg: #F4F6FA;
+  --bg-image: none;
+  --surface: #FFFFFF;
+  --text: #101828;
+  --text-soft: #475467;
+  --border: #E5E9F0;
 }
 
-[data-theme="dark"]{
-    --primary: #FE5442;
-    --primary-hover: #FF7769;
-    --primary-soft: #351A20;
-
-    --background: #010A1B;
-    --surface: #071327;
-    --surface-secondary: #0D1B32;
-
-    --text-primary: #F5F7FB;
-    --text-secondary: #AAB5C7;
-
-    --border: #1B2B43;
-
-    --success: #34D399;
-    --warning: #FBBF24;
-    --danger: #F87171;
-    --info: #60A5FA;
-
-    color-scheme: dark;
+html, body { margin: 0; min-height: 100%; }
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: var(--bg);
+  background-image: var(--bg-image);
+  background-attachment: fixed;
+  color: var(--text);
+  transition: background-color 0.3s, color 0.3s;
 }
 
+/* ===== Mise en page commune ===== */
+.container { width: min(1150px, 92%); margin-inline: auto; }
+.section { padding: 80px 0; }
+.section-titre { text-align: center; margin-bottom: 50px; }
+.section-titre h2 { margin: 0 0 14px; font-size: clamp(28px, 4vw, 42px); line-height: 1.2;}
+.section-titre p { margin: 0 auto; max-width: 650px; color: var(--text-soft); line-height: 1.6; }
+.grille { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+.carte {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.carte:hover { transform: translateY(-6px); border-color: var(--primary); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25); }
+.carte .material-icons { display: block; margin-bottom: 14px; font-size: 36px; color: var(--primary); }
+.carte h3 { margin: 0 0 10px; font-size: 20px; }
+.carte p { margin: 0; color: var(--text-soft); line-height: 1.6; }
+
+/* ===== Boutons ===== */
+.btn {
+  display: inline-block; padding: 14px 32px; border: 2px solid var(--primary); border-radius: 12px;
+  font: inherit; font-size: 16px; font-weight: 700; letter-spacing: 1px;
+  text-decoration: none; cursor: pointer; transition: all 0.3s ease;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(254, 84, 66, 0.4); }
+.btn-ghost { background: transparent; color: var(--text); }
+.btn-ghost:hover { background: var(--primary); color: #fff; transform: translateY(-3px); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* ===== Animations ===== */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+.contenu > router-outlet + * { display: block; animation: pageIn 0.6s ease-out; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .contenu > router-outlet + * { animation: none; }
+}
+
+/* ===== Pages d'authentification (login, register, validation du code) ===== */
+.auth {
+  position: relative;
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 90px 16px 40px; box-sizing: border-box;
+}
+.auth-logo { position: absolute; top: 24px; left: 32px; }
+.auth-logo img { height: 40px; width: auto; display: block; }
+app-validationcode { display: contents; }
+
+.auth-carte {
+  width: min(440px, 100%); box-sizing: border-box; padding: 36px 32px;
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border); border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  animation: authIn 0.6s ease-out both;
+}
+.auth-carte h1 { margin: 0 0 8px; text-align: center; font-size: 30px; letter-spacing: 1px; color: var(--primary); }
+.auth-sous-titre { margin: 0 0 26px; text-align: center; font-size: 15px; line-height: 1.6; color: var(--text-soft); }
+.auth-carte .auth-icone { display: block; margin: 0 auto 12px; text-align: center; font-size: 48px; color: var(--primary); }
+.auth-carte form { display: grid; gap: 18px; }
+
+/* champs */
+.champ { display: grid; gap: 6px; }
+.champ label { font-size: 14px; font-weight: 500; }
+.champ input {
+  width: 100%; box-sizing: border-box; padding: 14px 16px;
+  border: 1px solid var(--border); border-radius: 12px;
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+  color: var(--text); font: inherit;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.champ input::placeholder { color: var(--text-soft); opacity: 0.7; }
+.champ input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(254, 84, 66, 0.25); }
+.champ small { color: #ff7769; }
+.champ-mdp { position: relative; }
+.champ-mdp input { padding-right: 48px; }
+.oeil { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); display: flex; padding: 4px; border: 0; background: none; cursor: pointer; }
+.oeil img { width: 22px; height: 22px; }
+
+.option { display: flex; align-items: center; font-size: 14px; }
+.check { display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--text-soft); }
+.check input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+/* bouton et chargement */
+.auth-btn {
+  width: 100%; padding: 14px; border: 0; border-radius: 12px;
+  background: var(--primary); color: #fff; font: inherit; font-size: 16px; font-weight: 700; letter-spacing: 1px;
+  cursor: pointer; transition: all 0.3s ease;
+}
+.auth-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(254, 84, 66, 0.4); }
+.chargement { display: flex; justify-content: center; padding: 6px 0; }
+.auth-carte mat-spinner { --mat-progress-spinner-active-indicator-color: var(--primary); }
+
+/* séparateur « ou » et Google */
+.separateur { display: flex; align-items: center; gap: 14px; margin: 24px 0; font-size: 14px; color: var(--text-soft); }
+.separateur::before, .separateur::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.google { display: flex; justify-content: center; transition: opacity 0.3s; }
+.google.masque { opacity: 0.4; pointer-events: none; }
+
+.auth-lien { margin: 24px 0 0; text-align: center; font-size: 15px; color: var(--text-soft); }
+.auth-lien a { color: var(--primary); font-weight: 600; text-decoration: none; }
+.auth-lien a:hover { text-decoration: underline; }
+.auth-carte .erreur {
+  margin: 16px 0 0; padding: 10px 14px; border-radius: 10px; text-align: center; font-size: 14px;
+  background: rgba(255, 119, 105, 0.12); color: #ff7769;
+}
+
+/* saisie du code */
+.auth-carte .code-input {
+  width: 100%; box-sizing: border-box; padding: 16px; text-align: center;
+  font: inherit; font-size: 28px; font-weight: 600; letter-spacing: 12px;
+  border: 1px solid var(--border); border-radius: 12px;
+  background: color-mix(in srgb, var(--bg) 60%, transparent); color: var(--text);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.auth-carte .code-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(254, 84, 66, 0.25); }
+
+@keyframes authIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 480px) {
+  .auth-carte { padding: 28px 20px; }
+  .auth-logo { top: 16px; left: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .auth-carte { animation: none; } }
