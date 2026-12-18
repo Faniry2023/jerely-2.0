@@ -8,7 +8,8 @@ import { CodeVerificationHelper } from '../../helpers/code-verification-helper';
   providedIn: 'root',
 })
 export class AuthService {
-  private baseUrl = "https://localhost:7207/";
+  private baseUrl = "https://jerely.runasp.net/";
+  //private baseUrl = "https://localhost:7207/";
   private httpClient = inject(HttpClient);
 
   

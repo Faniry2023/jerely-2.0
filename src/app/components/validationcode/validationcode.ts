@@ -25,7 +25,8 @@ export class Validationcode {
     }
     const verif: CodeVerificationHelper = {
       email: this.authStore.login()?.email!,
-      code: this.form.value.code!
+      code: this.form.value.code!,
+      forgot_password: false
     }
     await this.authStore.VerifCode(verif);
     if(!this.authStore.isError() && this.authStore.isLogged()){

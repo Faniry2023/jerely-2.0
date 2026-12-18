@@ -49,7 +49,8 @@ export class Register implements AfterViewInit{
       mdp: this.form.value.mdp!,
       role: '',
       se_souvenir: false,
-      fournisseur_auth: 'email'
+      fournisseur_auth: 'email',
+      new_account: true
     }
 
     await this.authStore.Auth(login);
@@ -57,8 +58,15 @@ export class Register implements AfterViewInit{
   ngAfterViewInit() {
     this.initGoogle();
   }
-  goLogin(){
-    this.router.navigate(['jerely/login']);
+  goTo(namePage: string){
+    switch(namePage){
+      case 'login':
+        this.router.navigate(['jerely/login']);
+        break;
+      default:
+        this.router.navigate(['jerely']);
+
+    }
   }
   private initGoogle() {
     if (typeof google === 'undefined' || !google.accounts) {

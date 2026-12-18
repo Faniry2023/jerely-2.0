@@ -39,14 +39,22 @@ export class Login implements AfterViewInit{
       mdp: this.form.value.mdp!,
       role: '',
       se_souvenir:this.form.value.remember!,
-      fournisseur_auth: 'email'
+      fournisseur_auth: 'email',
+      new_account: false
     }
 
     await this.authStore.Auth(login);
   }
 
-  goRegister(){
-    this.router.navigate(['jerely/register']);
+  goTo(namePage: string){
+    switch(namePage){
+      case 'register':
+        this.router.navigate(['jerely/register']);
+        break;
+      default:
+        this.router.navigate(['jerely']);
+
+    }
   }
 
  ngAfterViewInit() {
@@ -61,7 +69,7 @@ export class Login implements AfterViewInit{
     google.accounts.id.initialize({
       client_id: '475052718894-63um7sncqj4nml7pl3uh0i0p0faljeap.apps.googleusercontent.com',
       callback: (response: any) => this.zone.run(async () => {
-        //console.log('Token Google :', response.credential);
+        console.log('Token Google :', response.credential);
         const googleToken: GoogleTokenHelper = {
           idToken: response.credential
         }
