@@ -185,7 +185,8 @@ export class New implements OnInit{
         description: this.champsProd(),
         is_photo: (this.addPhoto_product() == 2) ? false : true,
         nombre_photo: nb_photo,
-        mode_paiemnt: this.conf_prodFormGroup.value.md_pay!
+        mode_paiemnt: this.conf_prodFormGroup.value.md_pay!,
+        add_number_product: true,
       }
       this.config_prod.set(conf_pro);
 
