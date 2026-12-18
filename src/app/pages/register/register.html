@@ -1,5 +1,5 @@
 <main class="auth">
-  <a routerLink="/jerely" class="auth-logo" aria-label="Retour à l'accueil">
+  <a (click)="goTo('default')" class="auth-logo" aria-label="Retour à l'accueil">
     <img src="Jerely-cp.png" alt="Jerely">
   </a>
 
@@ -64,7 +64,7 @@
         <div #googleBtn></div>
       </div>
 
-      <p class="auth-lien">Vous avez déjà un compte ? <a (click)="goLogin()">Se connecter</a></p>
+      <p class="auth-lien">Vous avez déjà un compte ? <a (click)="goTo('login')">Se connecter</a></p>
     </div>
   } @else {
     <app-validationcode></app-validationcode>

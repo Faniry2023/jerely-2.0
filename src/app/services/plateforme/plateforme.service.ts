@@ -7,7 +7,8 @@ import { AllDataPlHelper } from '../../helpers/all-data-pl-helper';
   providedIn: 'root',
 })
 export class PlateformeService {
-  private baseUrl = "https://localhost:7207/";
+  private baseUrl = "https://jerely.runasp.net/";
+  //private baseUrl = "https://localhost:7207/";
   private httpClient = inject(HttpClient);
 
   add(model: AllDataPlHelper, imgLogo: File, imgIco: File): Observable<AllDataPlHelper>{

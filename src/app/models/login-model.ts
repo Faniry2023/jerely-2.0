@@ -5,4 +5,5 @@ export interface LoginModel {
     role: string;
     se_souvenir: boolean;
     fournisseur_auth: string;
+    new_account: boolean;
 }

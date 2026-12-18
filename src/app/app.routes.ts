@@ -5,7 +5,6 @@ import { EtapSlide } from './test/etap-slide/etap-slide';
 import { Dashboard } from './pages/dashboard/dashboard';
 import { Fanorona } from './test/fanorona/fanorona';
 import { Test } from './pages/test/test';
-import { Welcom } from './pages/welcom/welcom';
 import { Layout } from './pages/welcome/layout/layout';
 import { Home } from './pages/welcome/pages/home/home';
 import { Products } from './pages/welcome/pages/products/products';
