@@ -39,7 +39,7 @@
         <form [formGroup]="id_confFormGroup" (ngSubmit)="add()">
             <div class="up-im">
                 <input type="file" name="logo" #imageLogo hidden (change)="onFileChange($event,'logo')">
-                <button type="button" (click)="imageLogo.click()">
+                <button class="up-image" type="button" (click)="imageLogo.click()">
                     @if(imageLogo.files?.[0]?.name != null){
                     {{imageLogo.files?.[0]?.name}}
                     }@else{Upload file}
@@ -49,7 +49,7 @@
             </div>
             <div class="up-im">
                 <input type="file" name="icon" #imageIco hidden (change)="onFileChange($event,'ico')">
-                <button type="button" (click)="imageIco.click()">
+                <button class="up-image" type="button" (click)="imageIco.click()">
                     @if(imageIco.files?.[0]?.name != null){
                     {{imageIco.files?.[0]?.name}}
                     }@else{Upload file}
@@ -186,6 +186,11 @@
                 <option value="Visa">Visa</option>
                 <option value="Mobile Money">Mobile money</option>
             </select>
+            <div class="option">
+                <input type="checkbox" id="add_number_prod" class="check" formControlName="add_number_prod">
+                <label for="add_number_prod" class="check">Ajouter nombre de produit</label>
+            </div>
+
             <div class="btn">
                 <button type="button" (click)="min()">Retour</button>
                 <button type="button" (click)="add()">Enregistré</button>

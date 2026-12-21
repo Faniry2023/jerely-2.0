@@ -1,11 +1,18 @@
-html,body{
-    margin: 0;
-    padding: 0;
-    box-sizing: 0;
-    width: 100%;
-    height: 100%;
-    /* background-color: rgb(228, 228, 228); */
-    background-color: var(--surface);
+:host {
+  display: block;
+  height: 100vh;
+}
+
+.dashboard {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard .contenu {
+  flex: 1;            /* prend tout l'espace entre le header et le footer */
+  min-height: 0;      /* indispensable pour que overflow fonctionne dans un flex */
+  overflow-y: auto;   /* seul le contenu défile */
 }
 .menu{
     top: 300px;
@@ -27,17 +34,18 @@ html,body{
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    border-radius: 20px;
-    border: 1px #FE5442 solid;
+    gap: 5px;
+    /* border-radius: 20px; */
+    /* border: 1px #FE5442 solid; */
     a{
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
-        height: 30px;
         width: 100%;
         background-color: #FE5442;
         color: white;
+        border-radius: 10px;
     }
     .btn{
         width: 100%;
@@ -85,7 +93,7 @@ html,body{
     opacity: 1;
     transition: all 1s ease;
     a{
-        width: 40px;
+        width: 60px;
         font-size: 15px;
         transition: all 0.3s ease;
         .myicon{
@@ -122,12 +130,7 @@ html,body{
     width: 135px;
 }
 .menu .menu-icon a.active .myicon{
-    width: 30px;
+    width: 35px;
     font-size: 30px;
     color: white;
-}
-
-.content{
-    height: 100%;
-    width: 100%;
 }

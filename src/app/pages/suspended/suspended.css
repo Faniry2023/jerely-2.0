@@ -1,0 +1,21 @@
+.sus-carte { text-align: center; }
+
+.sus-info {
+  margin: 0 0 18px;
+  font-size: 15px;
+  color: var(--text-soft);
+}
+
+.sus-carte .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.sus-carte .btn .material-icons {
+  margin: 0;
+  font-size: 20px;
+  color: #fff;
+}

@@ -11,6 +11,8 @@ import { Products } from './pages/welcome/pages/products/products';
 import { Price } from './pages/welcome/pages/price/price';
 import { About } from './pages/welcome/pages/about/about';
 import { Contact } from './pages/welcome/pages/contact/contact';
+import { Notfound } from './pages/notfound/notfound';
+import { Suspended } from './pages/suspended/suspended';
 
 export const routes: Routes = [
     {
@@ -34,5 +36,13 @@ export const routes: Routes = [
             { path: 'a-propos', component: About, title: 'À propos' },
             { path: 'contact', component: Contact, title: 'Contact' },
         ]
+    },
+    {
+        path:'suspended',
+        component: Suspended,
+    },
+    {
+        path:'**',
+        component: Notfound
     }
 ];

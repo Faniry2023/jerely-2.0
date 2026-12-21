@@ -33,6 +33,9 @@ export class Login implements AfterViewInit{
       alert('remplir le champ email');
       return;
     }
+    if(this.authStore.isLoading()){
+      return;
+    }
     const login: LoginModel = {
       id:'',
       email:this.form.value.email!,

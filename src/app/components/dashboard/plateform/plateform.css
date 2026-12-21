@@ -1,241 +1,176 @@
-html,
-body {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    /* ton image */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    
-
-}
-hr{
-    height: 1px;
-    width: 80%;
-    background-color: var(--text-primary);
-}
-::ng-deep .white-spinner circle {
-    stroke: var(--primary) !important;
+/* Occupe tout .contenu, sous le header fixe (70px) et à droite du menu fixe (~80px) */
+:host {
+  display: block;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 90px 30px 20px 90px;
 }
 
-main {
-    display: flex;
-    justify-content: flex-start;
-    align-items: flex-start;
-    padding-top: 5%;
-    margin-left: 10%;
-    gap: 20px;
-    .action .delete{
-        color: var(--danger);
-    }
-    background-color: var(--surface);
+.plateforme {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 24px;
 }
 
-.list-plateform {
-    height: 600px;
-    padding: 10px;
-    border-radius: 10px;
-    background-color: var(--background);
-    border: 1px var(--border) dotted;
-    display: flex;
-    flex-direction: column;
-
-    .action {
-        display: flex;
-        justify-content: center;
-
-        button {
-            cursor: pointer;
-        }
-    }
-
-    .list {
-        margin-top: 5px;
-        height: 100%;
-        overflow-y: auto;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-start;
-        align-items: center;
-        gap: 5px;
-
-        .item {
-            cursor: pointer;
-            background-color: var(--surface);
-            width: 100%;
-
-            h1 {
-                text-align: center;
-                color: var(--text-primary);
-                transition: all 0.3s ease;
-            }
-
-            p {
-                text-align: center;
-                font-style: italic;
-                color: var(--text-secondary)
-            }
-
-            transition: all 0.3s ease;
-        }
-
-        .item:hover {
-            background-color: var(--primary-soft);
-
-            h1 {
-                margin-bottom: 25px;
-            }
-        }
-
-        .item.active {
-            background-color: var(--surface-select);
-        }
-    }
+/* ===== GAUCHE : liste ===== */
+.liste {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 14px;
+  box-sizing: border-box;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
 }
 
-main .detail {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    p {
-        border: 2px var(--info) solid;
-        color: var(--info);
-        padding: 20px;
-        border-radius: 10px;
-        letter-spacing: 3px;
-    }
+.outils { display: flex; gap: 8px; }
+.outils input {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
 }
-main .list-info{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    width: 300px;
-    a{
-        width: 300px;
-        cursor: pointer;
-        background-color: var(--primary);
-        width: 100%;
-        text-align: center;
-        padding: 10px 5px;
-        color: white;
-        border-radius: 5px;
-        transition: all 0.3s ease;
-    }
-    a:hover{
-        background-color:var(--primary-hover);
-    }
-    a.selected{
-        border-left: 25px var(--surface) solid;
-        background-color:var(--primary-hover);
-    }
+.outils input:focus { outline: none; border-color: var(--primary); }
+
+.nouveau {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  color: #fff;
+  background: var(--primary);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
-main .detail-pl {
-    max-width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    flex-wrap: wrap;
-    gap: 50px;
-    flex: 1;
-    .inf {
-        cursor: pointer;
-        height: 100%;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-start;
-        align-items: flex-start;
-        background-color: var(--background);
-        box-shadow: 0 0 5px 1px var(--surface-hover);
-        transition: all 0.3s ease;
-        width: 70%;
-        margin-left: 50px;
-        h2 {
-            width: 100%;
-            text-align: center;
-        }
-    }
+.nouveau:hover { background: #b63324; transform: translateY(-2px); }
 
-    .list-item {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: flex-start;
-        width: 100%;
-
-        .item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            width: 80%;
-            gap: 20px;
-            h4,
-            p {
-                margin: 0;
-                padding: 0;
-                color: var(--text-primary);
-            }
-
-            img {
-                width: 40px;
-                height: 40px;
-            }
-        }
-
-        .item {
-            .form{
-                width: 100%;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                 
-            }
-            .form-list{
-                
-                width: 100%;
-                display: flex;
-                justify-content: flex-end;
-                align-items: center;
-            }
-            .form-list h4{
-                text-align: center;
-            }
-            p {
-                text-align: center;
-                margin: 0;
-                width: 300px;
-                
-            }
-            .form-list p {
-                width: auto;
-                text-align: center;
-                margin: 0;
-            }
-        }
-
-        button {
-            justify-self: flex-end;
-            background-color: var(--primary);
-            border: none;
-            border-radius: 10px;
-            padding: 10px;
-            color: white;
-            margin: 5px 0 15px 0;
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-        button:hover{
-            padding: 10px 15px;
-            background-color: var(--primary-hover);
-        }
-        button.status{
-            background-color: var(--success);
-        }
-    }
+.items {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
 }
+
+.pl-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.pl-item img { width: 70px; height: 70px; object-fit: cover; border-radius: 12px; }
+.pl-item h3 { margin: 0; }
+.pl-item:hover { background: rgba(255, 255, 255, 0.06); }
+.pl-item.active { background: rgba(254, 84, 66, 0.2); border-color: var(--primary); }
+
+/* ===== DROITE ===== */
+.droite {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* message avant sélection */
+.vide {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--text-soft);
+}
+.vide mat-icon { width: 60px; height: 60px; font-size: 60px; color: var(--primary); }
+.vide p { margin: 0; font-size: 20px; }
+
+/* menus horizontaux */
+.menus {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.menus button {
+  padding: 10px 18px;
+  color: #fff;
+  background: var(--primary);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.menus button:hover { background: #b63324; transform: translateY(-2px); }
+.menus button.active { background: #751c12; box-shadow: 0 0 0 2px #fff inset; }
+
+/* zone d'informations */
+.detail {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.inf {
+  width: min(800px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 30px;
+  box-sizing: border-box;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.inf h2 { margin: 0 0 10px; }
+.inf hr { width: 100%; border: 0; border-top: 1px solid var(--border); margin: 0; }
+
+.list-item { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 6px 0;
+}
+.item h4, .item p { margin: 0; }
+.item p { flex: 1; text-align: center; }
+.item img { width: 50px; height: 50px; object-fit: cover; border-radius: 10px; }
+.item .color { flex: none; width: 50px; height: 16px; border-radius: 4px; background: var(--primary); }
+
+.form { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.form-list { display: flex; justify-content: space-between; gap: 20px; }
+.form-list h4, .form-list p { margin: 0; }
+
+.list-item button {
+  padding: 8px 24px;
+  color: #fff;
+  background: var(--primary);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.list-item button:hover { background: #b63324; }
+.list-item button.status { background: transparent; color: var(--text); cursor: default; }

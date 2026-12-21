@@ -8,6 +8,8 @@ main {
     height: 100%;
 }
 
+/* CSS FOR STEP */
+
 main .step-indication {
     display: flex;
     flex-direction: column;
@@ -52,7 +54,9 @@ main .step-indication .number-step .step {
     box-shadow: 0 5px 11px 1px gray;
 }
 
-/*Identity platforme*/
+/* FINAL CSS FOR STEP */
+
+/*Identity platforme commun*/
 main .id-pl,
 main .id-conf,
 main .id-uti,
@@ -122,6 +126,7 @@ main .id-prod {
             border-radius: 10px;
             border: 1px var(--border) solid;
             background-color: var(--surface-secondary);
+            color: var(--text);
         }
 
         option {
@@ -130,6 +135,7 @@ main .id-prod {
             padding: 5px 20px;
             border-radius: 10px;
             border: 1px var(--border) solid;
+            color: var(--bg);
         }
 
         select:focus {
@@ -142,7 +148,7 @@ main .id-prod {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            
+            border: none;
             button {
                 background-color: var(--primary);
                 color: white;
@@ -157,6 +163,12 @@ main .id-prod {
                 background-color: var(--primary-hover);
                 box-shadow: 0 2px 10px 1px var(--text-primary);
             }
+        }
+        button.up-image{
+            border:2px var(--border) solid;
+        }
+        button.up-image:hover{
+            background-color: #14213079;
         }
     }
 
@@ -298,6 +310,27 @@ main .id-uti , main .id-prod{
             box-shadow: 0 2px 5px 1px var(--text-primary);
         }
     }
+    form .option label{
+        display: flex;
+        color: var(--text);
+        margin-left: 10px;
+        cursor: pointer;
+    }
+    form .option input.check{
+        all: revert;  
+    }
+    form .option{
+        border: 2px var(--border) solid;
+        padding: 5px 10px;
+        border-radius: 10px;
+    }
+    form .option input[type="checkbox"]{
+        all: revert;
+        accent-color: #FE5442;   /* couleur quand la case est cochée */
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+    }
 
     .list-des {
         display: flex;
@@ -339,7 +372,9 @@ main .id-uti , main .id-prod{
         justify-content: center;
         align-items: center;
         gap: 20px;
-        margin-bottom: 20px;
+        margin: 20px 0;
+        padding: 5px 10px;
+        height: 80px;
         .all-choice {
             display: flex;
             justify-content: center;
@@ -351,12 +386,11 @@ main .id-uti , main .id-prod{
             display: flex;
             justify-content: center;
             align-items: center;
-            width: 100%;
-            background-color: var(--background);
             padding: 10px 20px;
-            border: 1px var(--border) solid;
+            /* border: 1px var(--border) solid; */
             border-radius: 10px;
             cursor: pointer;
+            box-shadow: 0 0 1px 2px var(--text-soft);
             transition: all 0.3s ease;
             /* input[type="radio"]{
                 all: revert;              /* annule les styles hérités des autres inputs */
@@ -366,12 +400,12 @@ main .id-uti , main .id-prod{
         }
 
         .all-choice .choice:hover {
-            box-shadow: 0 2px 5px 1px var(--text-primary);
+            border: 1px var(--border) solid;
+            box-shadow: 0 2px 5px 1px var(--text-soft);
         }
 
         .all-choice .choice.active {
-            background-color: var(--text-primary);
-            color: var(--background);
+            background-color: var(--surface);
         }
 
         h2 {
