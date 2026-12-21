@@ -41,7 +41,7 @@
         @if (authStore.isLoading()) {
           <div class="chargement"><mat-spinner [diameter]="30" [strokeWidth]="5"></mat-spinner></div>
         } @else {
-          <button type="submit" class="auth-btn">Continuer</button>
+          <button type="submit" class="auth-btn" [disabled]="!form.valid || authStore.isLoading()" [style.background]="(!form.valid || authStore.isLoading())?'gray' : ''">Continuer</button>
         }
       </form>
 

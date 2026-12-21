@@ -1,0 +1,23 @@
+<div class="auth">
+  <div class="auth-logo">
+    <img src="Jerely-cp.png" alt="JERELY" />
+  </div>
+
+  <div class="auth-carte sus-carte">
+    <span class="material-icons auth-icone">report_problem</span>
+    <h1>Service suspendu</h1>
+    <p class="auth-sous-titre">
+      Un problème interne est survenu. La plateforme est temporairement
+      suspendue pour une durée indéterminée.
+    </p>
+
+    <p class="sus-info">
+      Pour en savoir plus, veuillez contacter notre service :
+    </p>
+
+    <a class="btn btn-primary" [href]="'mailto:' + email">
+      <span class="material-icons">mail</span>
+      {{ email }}
+    </a>
+  </div>
+</div>

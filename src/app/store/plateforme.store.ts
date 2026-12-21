@@ -49,6 +49,20 @@ export const PlateformeStore = signalStore(
                 // toastr.error(errorMessage,'Erreur');
                 //snackBar.open(errorMessage,'Fermer',{ duration: 5000, panelClass:'error-snackbar'});
             }
-        }
+        },
+        async SelectPlateform(model: AllDataPlHelper, imgLogo: File, imgIco: File){
+            patchState(store,{isLoading: true, isError: false, error: null});
+            try{
+                const all_data = await firstValueFrom(service.add(model,imgLogo,imgIco));
+                if(all_data){
+                    patchState(store,{isLoading:false, allDataPlateforme: all_data});
+                }
+            }catch(err: any){
+                const errorMessage = err?.detail;
+                patchState(store,{isLoading: false, isError: true, error: errorMessage})
+                // toastr.error(errorMessage,'Erreur');
+                //snackBar.open(errorMessage,'Fermer',{ duration: 5000, panelClass:'error-snackbar'});
+            }
+        },
     }))
 )

@@ -43,6 +43,9 @@ export class Register implements AfterViewInit{
       alert('remplir le champ email');
       return;
     }
+    if(this.form.value.confirmMdp != this.form.value.mdp || this.authStore.isLoading()){
+      return;
+    }
     const login: LoginModel = {
       id:'',
       email:this.form.value.email!,

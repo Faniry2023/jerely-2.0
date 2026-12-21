@@ -1,6 +1,7 @@
 /* ===== Thème ===== */
 :root {
   --primary: #FE5442;
+  --primary-hover: #e64837;
   --bg: #142130;
   --bg-image:
     radial-gradient(circle at 50% 55%, rgba(254, 84, 66, 0.55) 0%, transparent 45%),
@@ -28,6 +29,12 @@ body {
   color: var(--text);
   transition: background-color 0.3s, color 0.3s;
 }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; height: 100%; }
+
+app-root { display: block; min-height: 100vh; }
 
 /* ===== Mise en page commune ===== */
 .container { width: min(1150px, 92%); margin-inline: auto; }
