@@ -8,12 +8,27 @@ import { PlateformeStore } from '../../store/plateforme.store';
   template: `
     <div class="contenu">
       <mat-spinner diameter="50"></mat-spinner>
-      <p>Chargement... ({{plateformStore.isLoading()}})</p>
+      <p>Chargement...</p>
     </div>
   `,
   styles: `
-    .contenu { display: flex; flex-direction: column; align-items: center; gap: 16px; color: white; padding: 24px; },
-    ::ng-deep .white-spinner circle { stroke: #d3d3d3 !important;}
+    .contenu {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 24px;
+      color: white;
+    }
+    .contenu p {
+      margin: 0;
+      font-style: italic;
+      letter-spacing: 1px;
+    }
+    mat-spinner {
+      --mat-progress-spinner-active-indicator-color: #FE5442;
+      --mdc-circular-progress-active-indicator-color: #FE5442;
+    }
   `
 })
 export class LoadingPop {

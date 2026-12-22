@@ -5,14 +5,28 @@
   box-sizing: border-box;
   padding: 90px 30px 20px 90px;
 }
-
+::ng-deep .white-spinner circle {
+  stroke: var(--primary) !important;
+}
 .plateforme {
   height: 100%;
   display: grid;
   grid-template-columns: 300px 1fr;
   gap: 24px;
 }
-
+.loading{
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  p{
+    color: var(--primary);
+    font-style: italic;
+    letter-spacing: 2px;
+  }
+}
 /* ===== GAUCHE : liste ===== */
 .liste {
   display: flex;
@@ -62,6 +76,7 @@
   flex-direction: column;
   gap: 8px;
   overflow-y: auto;
+
 }
 
 .pl-item {
@@ -153,11 +168,15 @@
   justify-content: space-between;
   gap: 20px;
   padding: 6px 0;
+  p{
+    display: flex;
+    justify-content: flex-end;
+  }
 }
 .item h4, .item p { margin: 0; }
 .item p { flex: 1; text-align: center; }
 .item img { width: 50px; height: 50px; object-fit: cover; border-radius: 10px; }
-.item .color { flex: none; width: 50px; height: 16px; border-radius: 4px; background: var(--primary); }
+.item .color { flex: none; width: 50px; height: 16px; border-radius: 4px; }
 
 .form { display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .form-list { display: flex; justify-content: space-between; gap: 20px; }
