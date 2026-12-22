@@ -10,7 +10,7 @@ import { LoginModel } from '../../models/login-model';
 })
 export class GoogleService {
   private baseUrl = "https://jerely.runasp.net/";
-  //private baseUrl = "https://localhost:7207/";
+  // private baseUrl = "https://localhost:7207/";
   private httpClient = inject(HttpClient);
 
   googleLogin(model: GoogleTokenHelper):Observable<LoginModel>{

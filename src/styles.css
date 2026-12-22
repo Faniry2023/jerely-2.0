@@ -10,6 +10,7 @@
   --text: #FFFFFF;
   --text-soft: #AAB5C7;
   --border: rgba(255, 255, 255, 0.12);
+  --danger :rgb(245, 3, 3);
 }
 :root[data-theme="light"] {
   --bg: #F4F6FA;
@@ -167,3 +168,29 @@ app-validationcode { display: contents; }
   .auth-logo { top: 16px; left: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .auth-carte { animation: none; } }
+
+
+
+/*#########" L O A D I N G ################*/
+/* Fond sombre derrière le popup : bloque aussi les clics */
+.loading-backdrop {
+  background: rgba(0, 0, 0, 0.75) !important;
+}
+
+/* Conteneur du dialogue transparent, sans ombre */
+.loading-dialog {
+  --mat-dialog-container-color: transparent;
+  --mdc-dialog-container-color: transparent;
+  --mat-dialog-container-elevation-shadow: none;
+  --mdc-dialog-container-elevation-shadow: none;
+}
+
+.loading-dialog .mat-mdc-dialog-surface {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.loading-dialog .mat-mdc-dialog-container .mdc-dialog__surface {
+  background: transparent !important;
+  box-shadow: none !important;
+}

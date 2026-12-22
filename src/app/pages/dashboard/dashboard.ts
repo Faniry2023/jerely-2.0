@@ -58,6 +58,7 @@ async enregistrer() {
       disableClose:true,
       data:{
         'type' : "payment",
+        'msg' : 'ceci est un teste de message d\'erreur'
       }
     }) 
   }

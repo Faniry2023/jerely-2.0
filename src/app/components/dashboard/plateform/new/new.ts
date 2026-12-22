@@ -24,7 +24,8 @@ import { UpdatePlateformeInfo } from '../../../../helpers/update-plateforme-info
 export class New implements OnInit {
 
   new_pl = model.required<boolean>();
-  updateinfo = input<UpdatePlateformeInfo>();
+  //updateinfo = input<UpdatePlateformeInfo>();
+  updateinfo = signal<UpdatePlateformeInfo | null>(null);
 
   authStore = inject(AuthStore);
   defaultimg = "nos-client/m.jpg";
@@ -40,7 +41,7 @@ export class New implements OnInit {
   addPhoto_user = signal<boolean>(false);
   addPhoto_product = signal<number>(2);
   title = signal<string[]>(["identité du plateforme", "Configuration du plateforme", "Configuration utilisateur", "Produit de votre plateforme"]);
-
+  isUpdate = signal(false);
   plateformeStore = inject(PlateformeStore);
   private dialog = inject(MatDialog);
   private dialogRef?: MatDialogRef<LoadingPop>;
@@ -51,12 +52,16 @@ export class New implements OnInit {
   config_user = signal<UtilisateurConfigurationModel | null>(null);
   config_prod = signal<ProductConfigurationModel | null>(null);
 
-  ngOnInit() {
+  async ngOnInit() {
+    this.updateinfo.set(this.plateformeStore.updatePlateformeInfo());
     if (this.updateinfo() != null) {
+      this.isUpdate.set(true);
       this.id_pla.set(this.updateinfo()?.all_data_pl_helper.plateforme!);
       this.conf_plat.set(this.updateinfo()?.all_data_pl_helper.plateformeConfiguration!);
       this.config_user.set(this.updateinfo()?.all_data_pl_helper.utilisateurConfiguration!);
       this.config_prod.set(this.updateinfo()?.all_data_pl_helper.productConfiguration!);
+      this.fill_form_group_to_update(this.updateinfo()?.all_data_pl_helper!);
+      this.update(this.updateinfo()?.number_step!);
     }
   }
   //identity plateform - STEP 1
@@ -117,7 +122,18 @@ export class New implements OnInit {
     return this.conf_prodFormGroup.valid;
   }
 
-  fill_form_group_to_update(allData: AllDataPlHelper,update: boolean, nb_photo: number) {
+  fill_form_group_to_update(allData: AllDataPlHelper) {
+    //STEP 1 - New plateforme
+    this.id_plFormGroup.patchValue({
+      pl_type: allData.plateforme.pl_type,
+      name: allData.plateforme.name,
+      slug: allData.plateforme.slug,
+      des: allData.plateforme.description,
+      name_compagny: allData.plateforme.compagny_name,
+      email: allData.plateforme.email
+    })
+
+
     //STEP 2 - Config plateforme
     this.id_confFormGroup.patchValue({
       c_p: allData.plateformeConfiguration.primary_color,
@@ -153,15 +169,15 @@ export class New implements OnInit {
     console.log(this.canSubmit());
 
     //Verification de validation
-    // if(!this.canSubmit()){
-    //   alert('Tout les champs sont obligatoire');
-    //   return;
-    // };
+    if(!this.canSubmit()){
+      alert('Tout les champs sont obligatoire');
+      return;
+    };
 
     //STEP 1
     if (this.step() == 1) {
       const id_pl: PlateformModel = {
-        id: '',
+        id: this.isUpdate() ? this.id_pla()?.id! : '',
         id_client: this.authStore.login()?.id!,
         pl_type: this.id_plFormGroup.value.pl_type!,
         name: this.id_plFormGroup.value.name!,
@@ -180,8 +196,8 @@ export class New implements OnInit {
     //STEP 2
     if (this.step() == 2) {
       const id_pl_conf: PlateformConfigurationModel = {
-        id: '',
-        id_plateform: '',
+        id: this.isUpdate() ? this.conf_plat()?.id! : '',
+        id_plateform: this.isUpdate() ? this.conf_plat()?.id_plateform! : '',
         logo: '',
         favicon: '',
         primary_color: this.id_confFormGroup.value.c_p!,
@@ -197,8 +213,8 @@ export class New implements OnInit {
     //Step 3
     if (this.step() == 3) {
       const conf_user: UtilisateurConfigurationModel = {
-        id: '',
-        id_plateform: '',
+        id: this.isUpdate() ? this.config_user()?.id! : '',
+        id_plateform: this.isUpdate() ? this.config_user()?.id_plateform! : '',
         description: this.champsUti(),
         is_photo: this.addPhoto_user(),
         type_user: this.conf_userFormGroup.value.type_user!
@@ -220,8 +236,8 @@ export class New implements OnInit {
           nb_photo = 0;
       }
       const conf_pro: ProductConfigurationModel = {
-        id: '',
-        id_plateforme: '',
+        id: this.isUpdate() ? this.config_prod()?.id! : '',
+        id_plateforme: this.isUpdate() ? this.config_prod()?.id_plateforme! : '',
         description: this.champsProd(),
         is_photo: (this.addPhoto_product() == 2) ? false : true,
         nombre_photo: nb_photo,
@@ -241,14 +257,26 @@ export class New implements OnInit {
       this.loading();
       await this.plateformeStore.Add(all_data, this.imgFileLogo()!, this.imgFileIco()!);
 
-
+      if (!this.plateformeStore.isLoading()){
+        this.dialogRef?.close();
+      }
       if (this.plateformeStore.isError()) {
         this.errorDial(this.plateformeStore.error()!);
       } else {
-        alert('Enregistrement avec succes!');
+        this.id_plFormGroup.reset();
+        this.id_confFormGroup.reset();
+        this.conf_userFormGroup.reset();
+        this.conf_prodFormGroup.reset();
+        this.step_list.set([0,1]);
+        this.step.set(1);
+        this.conf_plat.set(null);
+        this.id_pla.set(null);
+        this.config_user.set(null);
+        this.config_prod.set(null);
+        this.new_pl.set(false);
+        // alert('Enregistrement avec succes!');
       }
-      if (!this.plateformeStore.isLoading())
-        this.dialogRef?.close();
+      
 
 
 
