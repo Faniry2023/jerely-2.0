@@ -22,7 +22,7 @@ export class Plateform implements OnInit {
   loading_charge_data = signal<boolean>(false);
 
   new_pl = signal(false);
-  all_data_selected = signal<AllDataPlHelper | null>(null);
+  isUpdate = signal(false);
   plateformeStore = inject(PlateformeStore);
   menus = [
     'Plateforme',
@@ -32,11 +32,6 @@ export class Plateform implements OnInit {
     'Information produit',
     'Information utilisateur',
   ];
-
-  plateformes = signal<PlateformeItem[]>([
-    { id: 1, nom: 'FAV', image: 'nos-client/m.jpg' },
-    { id: 2, nom: 'LES JOB', image: 'nos-client/m.jpg' },
-  ]);
 
   selected = signal<string | null>(null);   // aucune plateforme au début
   select_menu = signal<string>('Plateforme');
@@ -54,20 +49,18 @@ export class Plateform implements OnInit {
 
   newPlateforme() {
     this.new_pl.set(!this.new_pl());
+    this.isUpdate.set(false);
   }
   async selectPlateforme(id_pl: string) {
     this.selected.set(id_pl);
     this.select_menu.set('Plateforme');
     this.loading_charge_data.set(true)
     await this.plateformeStore.SelectPlateformToAllData(id_pl);
-    if(!this.plateformeStore.isError()){
-      this.all_data_selected.set(this.plateformeStore.allDataPlateforme());
-    }
     this.loading_charge_data.set(false);
-    var test = this.all_data_selected()?.plateforme.name
   }
   async update(step: number) {
     await this.plateformeStore.SelectToUpdate(step);
+    this.isUpdate.set(true);
     this.new_pl.set(!this.new_pl());
   }
 }

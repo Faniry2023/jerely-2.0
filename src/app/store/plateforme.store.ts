@@ -41,10 +41,10 @@ export const PlateformeStore = signalStore(
     withMethods((store,
         service = inject(PlateformeService),
     ) =>({
-        async Add(model: AllDataPlHelper, imgLogo: File, imgIco: File){
+        async Add(model: AllDataPlHelper, imgLogo: File, imgIco: File,isupdate: boolean){
             patchState(store,{isLoading: true, isError: false, error: null});
             try{
-                const all_data = await firstValueFrom(service.add(model,imgLogo,imgIco));
+                const all_data = await firstValueFrom(service.add(model,imgLogo,imgIco,isupdate));
                 if(all_data){
                     patchState(store,{isLoading:false, allDataPlateforme: all_data});
                 }
