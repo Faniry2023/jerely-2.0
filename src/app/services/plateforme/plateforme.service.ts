@@ -8,8 +8,8 @@ import { PlateformModel } from '../../models/plateform-model';
   providedIn: 'root',
 })
 export class PlateformeService {
-  // private baseUrl = "https://jerely.runasp.net/";
-  private baseUrl = "https://localhost:7207/";
+  private baseUrl = "https://jerely.runasp.net/";
+  // private baseUrl = "https://localhost:7207/";
   private httpClient = inject(HttpClient);
 
   add(model: AllDataPlHelper, imgLogo: File, imgIco: File, isupdate: boolean): Observable<AllDataPlHelper>{
