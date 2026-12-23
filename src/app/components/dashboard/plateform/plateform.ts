@@ -21,7 +21,7 @@ export class Plateform implements OnInit {
   loading_list_pl = signal<boolean>(false);
   loading_charge_data = signal<boolean>(false);
 
-  new_pl = signal(false);
+  new_pl = signal(true);
   isUpdate = signal(false);
   plateformeStore = inject(PlateformeStore);
   menus = [
