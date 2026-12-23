@@ -10,4 +10,5 @@ export interface PlateformModel {
     statut: boolean;
     created_at: string;
     update_at: string;
+    code: string;
 }

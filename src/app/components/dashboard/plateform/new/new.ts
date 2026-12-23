@@ -202,6 +202,19 @@ export class New implements OnInit {
 
     //STEP 1
     if (this.step() == 1) {
+      const type_pl = this.id_plFormGroup.value.pl_type;
+      var name_code = "";
+      switch(type_pl){
+        case "e-commerce":
+          name_code = 'jrl-e';
+          break;
+        case "e-learning":
+          name_code = 'jrl-l';
+          break;
+        default:
+          name_code = 'not found';
+          break;
+      }
       const id_pl: PlateformModel = {
         id: this.isUpdate() ? this.id_pla()?.id! : '',
         id_client: this.authStore.login()?.id!,
@@ -213,7 +226,8 @@ export class New implements OnInit {
         email: this.id_plFormGroup.value.email!,
         statut: true,
         created_at: '',
-        update_at: ''
+        update_at: '',
+        code: name_code
       }
       this.id_pla.set(id_pl);
     }
