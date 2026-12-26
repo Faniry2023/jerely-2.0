@@ -31,7 +31,7 @@ export class PlateformeService {
     .pipe(catchError(this.handleError));
   }
   getAllData(id_pl: string):Observable<AllDataPlHelper>{
-    return this.httpClient.get<AllDataPlHelper>(this.baseUrl + 'api/verify/pl' + id_pl, {withCredentials:true})
+    return this.httpClient.get<AllDataPlHelper>(this.baseUrl + 'api/pl/getdata/' + id_pl, {withCredentials:true})
     .pipe(catchError(this.handleError));
   }
 
