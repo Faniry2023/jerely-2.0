@@ -64,6 +64,7 @@ export const PlateformeStore = signalStore(
                 if(pl_selected){
                     if(all_data_selected){
                         // alert("Plateforme sélectionnée: " + all_data_selected.plateforme!.name);
+                        console.log('url : ' + all_data_selected.plateformeConfiguration.logo);
                         patchState(store,{isLoading:false, allDataPlateforme: all_data_selected, plateforme: pl_selected});
                     }
                     else{
