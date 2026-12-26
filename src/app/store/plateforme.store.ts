@@ -17,7 +17,6 @@ export interface PlateformeState{
     productConfiguration: ProductConfigurationModel | null;
     utilisateurConfiguration: UtilisateurConfigurationModel | null;
     updatePlateformeInfo: UpdatePlateformeInfo | null;
-    isHavePl : boolean;
     isLoading: boolean;
     isError: boolean;
     error: string | null;
@@ -31,7 +30,6 @@ const initialState: PlateformeState = {
     productConfiguration: null,
     utilisateurConfiguration: null,
     updatePlateformeInfo: null,
-    isHavePl: false,
     isLoading: false,
     isError: false,
     error: null
@@ -103,18 +101,6 @@ export const PlateformeStore = signalStore(
             try{
                 const lst_pl = await firstValueFrom(service.getAllPl());
                 patchState(store,{isLoading:false, listPlateforme: lst_pl});
-            }catch(err: any){
-                const errorMessage = err?.detail;
-                patchState(store,{isLoading: false, isError: true, error: errorMessage})
-                // toastr.error(errorMessage,'Erreur');
-                //snackBar.open(errorMessage,'Fermer',{ duration: 5000, panelClass:'error-snackbar'});
-            }
-        },
-        async VerifyHavePl(){
-            patchState(store,{isLoading: true, isError: false, error: null});
-            try{
-                const is_have = await firstValueFrom(service.verifHavePl());
-                patchState(store,{isLoading:false, isHavePl: is_have});
             }catch(err: any){
                 const errorMessage = err?.detail;
                 patchState(store,{isLoading: false, isError: true, error: errorMessage})

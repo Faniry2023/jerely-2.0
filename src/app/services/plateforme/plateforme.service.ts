@@ -30,10 +30,6 @@ export class PlateformeService {
     return this.httpClient.get<PlateformModel[]>(this.baseUrl + 'api/pl/all', {withCredentials:true})
     .pipe(catchError(this.handleError));
   }
-  verifHavePl():Observable<boolean>{
-    return this.httpClient.get<boolean>(this.baseUrl + 'api/pl/all', {withCredentials:true})
-    .pipe(catchError(this.handleError));
-  }
   getAllData(id_pl: string):Observable<AllDataPlHelper>{
     return this.httpClient.get<AllDataPlHelper>(this.baseUrl + 'api/verify/pl' + id_pl, {withCredentials:true})
     .pipe(catchError(this.handleError));
