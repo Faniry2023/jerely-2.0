@@ -40,16 +40,24 @@ export class Plateform implements OnInit {
   async ngOnInit() {
     this.loading_list_pl.set(true);
     await this.plateformeStore.ListPl();
+    console.log('new pl : ' + this.new_pl());
+    console.log('nombre pl : ' + this.plateformeStore.listPlateforme().length);
     if(this.plateformeStore.listPlateforme().length == 0){
+      console.log('liste pl vide :' + this.plateformeStore.listPlateforme().length);
       this.new_pl.set(true);
+      console.log('new pl :' + this.new_pl());
+
     }
+    console.log('new pl apres verification :' + this.new_pl());
     this.loading_list_pl.set(false);
   }
   // choice(id: string) {
   //   this.selected.set(id);
   //   this.select_menu.set('Plateforme');     // menu par défaut après sélection
   // }
-
+  async hello(){
+    await this.plateformeStore.ListPl();
+  }
   newPlateforme() {
     this.new_pl.set(!this.new_pl());
     this.isUpdate.set(false);
