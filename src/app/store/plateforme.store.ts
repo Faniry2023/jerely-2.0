@@ -46,6 +46,10 @@ export const PlateformeStore = signalStore(
             try{
                 const all_data = await firstValueFrom(service.add(model,imgLogo,imgIco,isupdate));
                 if(all_data){
+                    var newList;
+                    if(isupdate){
+                        newList = store.listPlateforme().filter(p => p.id !.toLocaleLowerCase()== model.plateforme.id.toLocaleLowerCase())
+                    }
                     patchState(store,{isLoading:false, allDataPlateforme: all_data, listPlateforme:[all_data.plateforme,...(store.listPlateforme() ?? [])]});
                 }
             }catch(err: any){
